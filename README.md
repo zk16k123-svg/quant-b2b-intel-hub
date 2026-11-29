@@ -7,13 +7,14 @@
 **Live Public Terminal (Refreshed Hourly 24/7):**  
 **[https://zk16k123-svg.github.io/quant-b2b-intel-hub/](https://zk16k123-svg.github.io/quant-b2b-intel-hub/)**
 
-Real-time institutional market intelligence terminal and **Model Context Protocol (MCP)** server connecting AI Agents, quantitative researchers, and growth engineers to three production **Apify Cloud Actors**:
+Real-time institutional market intelligence terminal and **Model Context Protocol (MCP)** server connecting AI Agents, quantitative researchers, and growth engineers to four production **Apify Cloud Actors**:
 
 | Intelligence Stream | Apify Cloud Actor | Full Cloud Scope |
 |---|---|---|
 | **01. Prediction Market Arbitrage** | [`conscious_chuckwalla/prediction-market-arb-intel`](https://apify.com/conscious_chuckwalla/prediction-market-arb-intel) | **3,400+ active Polymarket & Kalshi contracts**, L2 CLOB orderbooks, `$1,000` VWAP slippage, cross-venue arbitrage, NegRisk sum-to-one baskets & near-expiry yield bonds |
 | **02. Crypto Perp Funding Carry** | [`conscious_chuckwalla/crypto-funding-rate-carry-arb`](https://apify.com/conscious_chuckwalla/crypto-funding-rate-carry-arb) | **650+ perpetual markets** (Hyperliquid, Kraken Futures, dYdX v4 & more), OI-filtered delta-neutral carry spreads, realized stability & notional USD yield sizing |
 | **03. B2B Shopify Lead & Tech Stack** | [`conscious_chuckwalla/shopify-leads-tech-stack-intel`](https://apify.com/conscious_chuckwalla/shopify-leads-tech-stack-intel) | **Verified DTC merchant emails**, social profiles, SKU/AOV catalog pricing & **40+ SaaS / pixel signatures** (Klaviyo, Attentive, Recharge, Gorgias, Meta/TikTok Pixel) |
+| **04. SEC EDGAR Filings, Form 4 & XBRL** | [`conscious_chuckwalla/sec-edgar-filings-insider-intel`](https://apify.com/conscious_chuckwalla/sec-edgar-filings-insider-intel) | **Sub-4s SEC EDGAR 10-K/10-Q/8-K/DEF 14A/S-1 filings** with Markdown excerpts, parsed **Form 4 XML insider buy/sell signals** (Rule 10b5-1 detection) & **US-GAAP XBRL financials** (Revenue, FCF, Cash, Debt, EPS YoY/QoQ) |
 
 ---
 
@@ -85,6 +86,7 @@ python mcp_server.py
 - `scan_prediction_market_arbitrage(mode, search_query, max_results, include_orderbook_depth)`
 - `scan_crypto_funding_carry(min_net_apr_pct, min_oi_usd, notional_usd, symbol_filter, max_results)`
 - `enrich_shopify_b2b_leads(niche_keyword, domains, required_tech, max_leads)`
+- `scan_sec_edgar_filings_and_insiders(tickers, form_types, include_financials, include_insider_signals, max_filings_per_company)`
 - `get_live_terminal_summary()`
 
 ---
@@ -127,6 +129,20 @@ curl -X POST "https://api.apify.com/v2/acts/conscious_chuckwalla~shopify-leads-t
     "searchQuery": "specialty coffee",
     "requiredTechStack": ["Klaviyo"],
     "maxResults": 50
+  }'
+```
+
+### 4. SEC EDGAR Filings, Form 4 Insider Signals & XBRL Financials
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/conscious_chuckwalla~sec-edgar-filings-insider-intel/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "tickers": ["NVDA", "AAPL", "MSFT"],
+    "formTypes": ["10-K", "10-Q", "8-K", "4"],
+    "includeFinancials": true,
+    "includeInsiderSignals": true,
+    "maxFilingsPerCompany": 10
   }'
 ```
 

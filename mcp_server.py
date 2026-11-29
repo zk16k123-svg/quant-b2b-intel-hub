@@ -48,6 +48,11 @@ ACTORS = {
         "store_url": "https://apify.com/conscious_chuckwalla/shopify-leads-tech-stack-intel",
         "title": "Shopify Store Leads, Emails, Socials & Tech Stack Enricher",
     },
+    "sec_edgar": {
+        "slug": "conscious_chuckwalla~sec-edgar-filings-insider-intel",
+        "store_url": "https://apify.com/conscious_chuckwalla/sec-edgar-filings-insider-intel",
+        "title": "SEC EDGAR Filings, Form 4 Insider Trades & XBRL Financials",
+    },
 }
 
 
@@ -274,6 +279,51 @@ def _preview_shopify(niche_keyword: str) -> dict[str, Any]:
     }
 
 
+def tool_scan_sec_edgar_filings_and_insiders(
+    tickers: list[str] | None = None,
+    form_types: list[str] | None = None,
+    include_financials: bool = True,
+    include_insider_signals: bool = True,
+    max_filings_per_company: int = 8,
+) -> dict[str, Any]:
+    """Fetch SEC EDGAR 10-K/10-Q/8-K filings, parsed Form 4 insider buy/sell signals & US-GAAP XBRL financials."""
+    clean_tickers = [t.strip().upper() for t in (tickers or ["NVDA", "AAPL"]) if str(t).strip()]
+    clean_forms = [f.strip().upper() for f in (form_types or ["10-K", "10-Q", "8-K", "4"]) if str(f).strip()]
+    token = _get_apify_token()
+    if token:
+        actor_input = {
+            "tickers": clean_tickers,
+            "formTypes": clean_forms,
+            "includeFinancials": bool(include_financials),
+            "includeInsiderSignals": bool(include_insider_signals),
+            "maxFilingsPerCompany": max(1, min(int(max_filings_per_company), 50)),
+        }
+        try:
+            items = _run_apify_actor_sync(ACTORS["sec_edgar"]["slug"], actor_input, token)
+            return {
+                "execution_tier": "APIFY_CLOUD_LIVE_RUN",
+                "actor": ACTORS["sec_edgar"]["store_url"],
+                "records_returned": len(items) if isinstance(items, list) else 1,
+                "items": items,
+            }
+        except Exception as exc:
+            return {
+                "warning": f"Apify live run fallback ({exc}); serving SEC EDGAR schema & quickstart.",
+                **_upgrade_notice("sec_edgar"),
+                "requested_tickers": clean_tickers,
+            }
+
+    return {
+        **_upgrade_notice("sec_edgar"),
+        "requested_tickers": clean_tickers,
+        "supported_records": [
+            "xbrl_financial_snapshot (Revenue, Net Income, FCF, Cash, Debt, EPS Diluted & YoY/QoQ growth)",
+            "insider_trade_signal (Parsed Form 4 XML with Rule 10b5-1 planned vs open-market cluster detection)",
+            "company_filing (10-K, 10-Q, 8-K with decoded items, DEF 14A, S-1 + clean Markdown excerpts)",
+        ],
+    }
+
+
 def tool_get_live_terminal_summary() -> dict[str, Any]:
     """Return high-level summary of the hourly Quant & B2B Intelligence Hub snapshot and Apify endpoints."""
     feed = _load_public_preview_feed()
@@ -392,6 +442,43 @@ TOOL_SPECS = [
         },
     },
     {
+        "name": "scan_sec_edgar_filings_and_insiders",
+        "description": (
+            "Fetch structured SEC EDGAR 10-K/10-Q/8-K/DEF 14A/S-1 filings with Markdown excerpts, "
+            "parsed Form 4 XML insider buy/sell cluster signals (Rule 10b5-1 detection), "
+            "and standardized US-GAAP XBRL financials (Revenue, FCF, Cash, Debt, EPS YoY/QoQ)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tickers": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "default": ["NVDA", "AAPL"],
+                    "description": "US stock tickers or 10-digit SEC CIKs (e.g., ['NVDA', 'AAPL', 'MSFT']).",
+                },
+                "form_types": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "default": ["10-K", "10-Q", "8-K", "4"],
+                    "description": "SEC form types to extract.",
+                },
+                "include_financials": {
+                    "type": "boolean",
+                    "default": True,
+                },
+                "include_insider_signals": {
+                    "type": "boolean",
+                    "default": True,
+                },
+                "max_filings_per_company": {
+                    "type": "integer",
+                    "default": 8,
+                },
+            },
+        },
+    },
+    {
         "name": "get_live_terminal_summary",
         "description": "Get live market counts, peak spreads/APRs, and Apify Cloud Actor endpoints.",
         "inputSchema": {"type": "object", "properties": {}},
@@ -402,6 +489,7 @@ TOOL_DISPATCH = {
     "scan_prediction_market_arbitrage": tool_scan_prediction_market_arbitrage,
     "scan_crypto_funding_carry": tool_scan_crypto_funding_carry,
     "enrich_shopify_b2b_leads": tool_enrich_shopify_b2b_leads,
+    "scan_sec_edgar_filings_and_insiders": tool_scan_sec_edgar_filings_and_insiders,
     "get_live_terminal_summary": tool_get_live_terminal_summary,
 }
 
@@ -491,6 +579,7 @@ def main() -> None:
             mcp.tool(name="scan_prediction_market_arbitrage")(tool_scan_prediction_market_arbitrage)
             mcp.tool(name="scan_crypto_funding_carry")(tool_scan_crypto_funding_carry)
             mcp.tool(name="enrich_shopify_b2b_leads")(tool_enrich_shopify_b2b_leads)
+            mcp.tool(name="scan_sec_edgar_filings_and_insiders")(tool_scan_sec_edgar_filings_and_insiders)
             mcp.tool(name="get_live_terminal_summary")(tool_get_live_terminal_summary)
             mcp.run(transport="stdio")
             return
