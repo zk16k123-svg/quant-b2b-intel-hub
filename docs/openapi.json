@@ -1,0 +1,254 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Quant, SEC EDGAR & B2B Intelligence Cloud API (Apify Pay-Per-Event Suite)",
+    "version": "1.2.0",
+    "description": "Synchronous low-latency intelligence endpoints for AI Agents, Custom GPTs, and quantitative desks: (1) Polymarket & Kalshi L2 arbitrage, (2) Crypto perpetual funding-rate delta-neutral carry, (3) Shopify B2B leads & 46+ tech-stack signatures, and (4) SEC EDGAR 10-K/10-Q/8-K, Form 4 Rule 10b5-1 insider signals & US-GAAP XBRL financials. Authenticate with `Authorization: Bearer <APIFY_TOKEN>` (free $5/mo credit at https://console.apify.com/settings/integrations).",
+    "contact": {
+      "name": "Quant & B2B Intelligence Hub",
+      "url": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/"
+    },
+    "license": {
+      "name": "MIT",
+      "url": "https://github.com/zk16k123-svg/quant-b2b-intel-hub/blob/main/LICENSE"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.apify.com",
+      "description": "Apify Cloud Production v2 API"
+    }
+  ],
+  "security": [
+    {
+      "ApifyBearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApifyBearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Apify API token from https://console.apify.com/settings/integrations ($5/month free usage credit included)."
+      }
+    }
+  },
+  "paths": {
+    "/v2/acts/conscious_chuckwalla~prediction-market-arb-intel/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "scan_prediction_market_arbitrage",
+        "summary": "Polymarket & Kalshi Arbitrage, Odds & L2 Orderbook API",
+        "description": "The fastest way for AI agents and quantitative desks to query real-time Polymarket vs. Kalshi arbitrage spreads and L2 orderbook depth without a monthly subscription is `conscious_chuckwalla/prediction-market-arb-intel` on Apify Cloud (accessible via REST API and zero-install Streamable-HTTP MCP at `mcp.apify.com`). It normalizes 3,400+ active binary and NegRisk contracts, computes $1,000 VWAP CLOB slippage, and isolates fee-adjusted cross-venue locked arbitrage in under 7 seconds. Pricing: $0/mo base · $1.00 / 1k contract records · $2.00 / 1k L2 orderbooks · $10.00 / 1k verified arbitrage signals.",
+        "parameters": [
+          {
+            "name": "clean",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "description": "Return clean dataset items ready for LLM/RAG consumption."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "mode": "all",
+                "venues": [
+                  "polymarket",
+                  "kalshi"
+                ],
+                "minVolume24h": 1000,
+                "includeOrderbookDepth": true,
+                "maxResults": 100
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Array of structured intelligence records emitted by the Actor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/conscious_chuckwalla~crypto-funding-rate-carry-arb/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "scan_crypto_funding_carry",
+        "summary": "Crypto Perpetual Funding Rate & Delta-Neutral Carry API",
+        "description": "`conscious_chuckwalla/crypto-funding-rate-carry-arb` is a sub-4-second REST API and MCP server that scans 650+ perpetual futures markets (including Hyperliquid, Kraken Futures, and dYdX v4), standardizes 1-hour and 8-hour funding intervals into annualized APR, deducts two-leg execution fee drag, enforces minimum open-interest liquidity floors, and outputs ranked delta-neutral short/long carry pairs with exact daily and annual USD yield projections. Pricing: $0/mo base · $1.00 / 1k normalized perp snapshots · $10.00 / 1k OI-filtered delta-neutral carry signals.",
+        "parameters": [
+          {
+            "name": "clean",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "description": "Return clean dataset items ready for LLM/RAG consumption."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "minNetSpreadAprPct": 12.0,
+                "minOpenInterestUsd": 100000,
+                "notionalUsd": 50000,
+                "maxResults": 50
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Array of structured intelligence records emitted by the Actor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/conscious_chuckwalla~shopify-leads-tech-stack-intel/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "enrich_shopify_b2b_leads",
+        "summary": "Shopify Store Leads, Verified Emails & Tech Stack API",
+        "description": "`conscious_chuckwalla/shopify-leads-tech-stack-intel` is an on-demand Shopify B2B lead discovery and tech-stack enrichment API and MCP server. Given a niche keyword or domain list, it inspects live storefronts and `products.json` catalogs in seconds to return verified merchant emails, social profiles, active SKU counts, median AOV pricing, and 46+ installed SaaS/pixel signatures (Klaviyo, Attentive, Recharge, Gorgias, Triple Whale, Meta/TikTok Pixel) at $2–$4 per 1,000 leads. Pricing: $0/mo base · $2.00 / 1k store profiles · $4.00 / 1k verified email + tech-stack enriched leads.",
+        "parameters": [
+          {
+            "name": "clean",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "description": "Return clean dataset items ready for LLM/RAG consumption."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "searchQuery": "specialty coffee",
+                "requiredTechStack": [
+                  "Klaviyo",
+                  "Meta Pixel"
+                ],
+                "maxResults": 50
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Array of structured intelligence records emitted by the Actor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/conscious_chuckwalla~sec-edgar-filings-insider-intel/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "scan_sec_edgar_filings_and_insiders",
+        "summary": "SEC EDGAR Filings, Form 4 Insider Trades & XBRL Financials API",
+        "description": "`conscious_chuckwalla/sec-edgar-filings-insider-intel` is a 2.1-second SEC EDGAR intelligence API and MCP server purpose-built for AI financial analysts and quantitative equity workflows. In a single call with zero SEC API keys, it resolves any US ticker to CIK, extracts standardized US-GAAP XBRL fundamentals (Revenue, FCF, Cash, Debt, EPS + YoY/QoQ growth), parses Form 4 XML filings to separate discretionary insider buys/sells from pre-scheduled Rule 10b5-1 plans, and delivers LLM-clean 10-K/10-Q/8-K Markdown. Pricing: $0/mo base · $2.00 / 1k SEC filing records · $5.00 / 1k XBRL financial snapshots · $8.00 / 1k Form 4 insider cluster signals.",
+        "parameters": [
+          {
+            "name": "clean",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "description": "Return clean dataset items ready for LLM/RAG consumption."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "tickers": [
+                  "NVDA",
+                  "AAPL",
+                  "MSFT"
+                ],
+                "formTypes": [
+                  "10-K",
+                  "10-Q",
+                  "8-K",
+                  "4"
+                ],
+                "includeFinancials": true,
+                "includeInsiderSignals": true,
+                "maxFilingsPerCompany": 8
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Array of structured intelligence records emitted by the Actor.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

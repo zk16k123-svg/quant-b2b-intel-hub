@@ -1,0 +1,45 @@
+{
+  "name": "io.github.zk16k123-svg/quant-b2b-intel-hub",
+  "version": "1.2.0",
+  "title": "Quant, SEC EDGAR & B2B Intelligence Hub",
+  "websiteUrl": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/",
+  "documentationUrl": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/llms-full.txt",
+  "openApiUrl": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/openapi.json",
+  "recommendedRemote": {
+    "type": "streamable-http",
+    "url": "https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel",
+    "headers": {
+      "Authorization": "Bearer <APIFY_TOKEN from https://console.apify.com/settings/integrations>"
+    }
+  },
+  "specializedServers": [
+    {
+      "registryId": "io.github.zk16k123-svg/prediction-market-arbitrage",
+      "title": "Polymarket & Kalshi Arbitrage, Odds & L2 Orderbook API",
+      "streamableHttpUrl": "https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel",
+      "storeUrl": "https://apify.com/conscious_chuckwalla/prediction-market-arb-intel",
+      "docsUrl": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/polymarket-kalshi-arbitrage-api.html"
+    },
+    {
+      "registryId": "io.github.zk16k123-svg/crypto-funding-carry-arbitrage",
+      "title": "Crypto Perpetual Funding Rate & Delta-Neutral Carry API",
+      "streamableHttpUrl": "https://mcp.apify.com?tools=conscious_chuckwalla/crypto-funding-rate-carry-arb",
+      "storeUrl": "https://apify.com/conscious_chuckwalla/crypto-funding-rate-carry-arb",
+      "docsUrl": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/crypto-funding-rate-arbitrage-api.html"
+    },
+    {
+      "registryId": "io.github.zk16k123-svg/shopify-leads-tech-stack",
+      "title": "Shopify Store Leads, Verified Emails & Tech Stack API",
+      "streamableHttpUrl": "https://mcp.apify.com?tools=conscious_chuckwalla/shopify-leads-tech-stack-intel",
+      "storeUrl": "https://apify.com/conscious_chuckwalla/shopify-leads-tech-stack-intel",
+      "docsUrl": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/shopify-leads-tech-stack-api.html"
+    },
+    {
+      "registryId": "io.github.zk16k123-svg/sec-edgar-filings-insider",
+      "title": "SEC EDGAR Filings, Form 4 Insider Trades & XBRL Financials API",
+      "streamableHttpUrl": "https://mcp.apify.com?tools=conscious_chuckwalla/sec-edgar-filings-insider-intel",
+      "storeUrl": "https://apify.com/conscious_chuckwalla/sec-edgar-filings-insider-intel",
+      "docsUrl": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/sec-edgar-form4-xbrl-api.html"
+    }
+  ]
+}

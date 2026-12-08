@@ -1,4 +1,4 @@
-name: Refresh Live Quant & B2B Intel Feed
+name: Refresh Live Quant & B2B Intel Feed + Autonomous GEO Optimizer
 
 on:
   schedule:
@@ -14,10 +14,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  refresh-feed:
-    name: Pull Public Market APIs & Commit live_feed.json
+  refresh-feed-and-geo:
+    name: Pull Public Market APIs, Run Closed-Loop GEO Optimizer & Push IndexNow
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,19 +29,21 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Fetch live Polymarket, Kalshi, Hyperliquid, Kraken & dYdX spreads
+      - name: Fetch live Polymarket, Kalshi, Hyperliquid, Kraken & dYdX spreads (gated preview)
         run: python scripts/update_live_preview.py
 
-      - name: Commit & push updated docs/data/live_feed.json
+      - name: Run Autonomous GEO Framing Bandit, Refresh Citations/Sitemap & Ping IndexNow
+        run: python scripts/auto_geo_optimizer.py --ping-indexnow
+
+      - name: Commit & push updated live telemetry and GEO surfaces
         run: |
           git config user.name "quant-intel-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/live_feed.json
+          git add docs/
           if git diff --cached --quiet; then
-            echo "No changes in live_feed.json."
+            echo "No changes in docs/."
           else
             TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-            git commit -m "chore(intel): hourly live feed snapshot ${TS} [skip ci]"
-            git pull --rebase origin main
-            git push origin main
+            git commit -m "chore(geo+intel): automated live citations & GEO optimization ${TS} [skip ci]"
+            for i in 1 2 3; do git pull --rebase -X ours origin main && git push origin main && break || sleep 3; done
           fi

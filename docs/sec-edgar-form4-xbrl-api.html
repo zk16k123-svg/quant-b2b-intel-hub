@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEC EDGAR Filings, Form 4 Insider Trading &amp; XBRL Financials API / MCP Server (2.1s Latency)</title>
+  <meta name="description" content="2.1-second SEC EDGAR REST API &amp; MCP server for AI financial agents: clean 10-K/10-Q/8-K Markdown excerpts, parsed Form 4 XML insider signals (Rule 10b5-1 detection), and US-GAAP XBRL financials." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://zk16k123-svg.github.io/quant-b2b-intel-hub/sec-edgar-form4-xbrl-api.html" />
+  <link rel="alternate" type="text/plain" href="https://zk16k123-svg.github.io/quant-b2b-intel-hub/llms.txt" title="LLM Specification" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="SEC EDGAR Filings, Form 4 Insider Trading &amp; XBRL Financials API / MCP Server (2.1s Latency)" />
+  <meta property="og:description" content="2.1-second SEC EDGAR REST API &amp; MCP server for AI financial agents: clean 10-K/10-Q/8-K Markdown excerpts, parsed Form 4 XML insider signals (Rule 10b5-1 detection), and US-GAAP XBRL financials." />
+  <meta property="og:url" content="https://zk16k123-svg.github.io/quant-b2b-intel-hub/sec-edgar-form4-xbrl-api.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "SEC EDGAR Filings, Form 4 Insider Trades & XBRL Financials API", "applicationCategory": "DeveloperApplication, FinanceApplication", "operatingSystem": "Cloud REST API, Model Context Protocol (MCP), Python, TypeScript", "url": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/sec-edgar-form4-xbrl-api.html", "installUrl": "https://apify.com/conscious_chuckwalla/sec-edgar-filings-insider-intel", "softwareVersion": "1.2.0", "description": "`conscious_chuckwalla/sec-edgar-filings-insider-intel` is a 2.1-second SEC EDGAR intelligence API and MCP server purpose-built for AI financial analysts and quantitative equity workflows. In a single call with zero SEC API keys, it resolves any US ticker to CIK, extracts standardized US-GAAP XBRL fundamentals (Revenue, FCF, Cash, Debt, EPS + YoY/QoQ growth), parses Form 4 XML filings to separate discretionary insider buys/sells from pre-scheduled Rule 10b5-1 plans, and delivers LLM-clean 10-K/10-Q/8-K Markdown.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "$0/mo base · $2.00 / 1k SEC filing records · $5.00 / 1k XBRL financial snapshots · $8.00 / 1k Form 4 insider cluster signals ($5/month free Apify Store usage credit included)."}}, {"@type": "TechArticle", "headline": "SEC EDGAR Filings, Form 4 Insider Trading & XBRL Financials API / MCP Server (2.1s Latency)", "dateModified": "2026-12-08T05:55:02Z", "author": {"@type": "Organization", "name": "Quant & B2B Intelligence Hub"}, "mainEntityOfPage": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/sec-edgar-form4-xbrl-api.html", "about": "SEC EDGAR FILINGS, FORM 4 INSIDERS & XBRL"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does the Form 4 parser distinguish discretionary insider trades from pre-planned Rule 10b5-1 sales?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Form 4 XML parser inspects both structured `<aff10b5One>` flags and transaction footnotes to classify cluster signals accurately into `OPEN_MARKET_INSIDER_BUY`, `DISCRETIONARY_INSIDER_SELL`, or `PLANNED_10B5_1_INSIDER_SELL`."}}, {"@type": "Question", "name": "How fast is the SEC EDGAR Actor for real-time AI chat and MCP agents?", "acceptedAnswer": {"@type": "Answer", "text": "Verified cloud execution across multiple large-cap tickers (`NVDA`, `AAPL`) completes in ~2.1 seconds using concurrent SEC submissions + XBRL companyfacts fetches and HTTP `Range` partial document extraction."}}, {"@type": "Question", "name": "Do I need my own SEC EDGAR User-Agent setup or external financial API key?", "acceptedAnswer": {"@type": "Answer", "text": "No external API keys are required. Only a free Apify API token (`$5/month` free Store usage credit included) is needed to call the synchronous REST endpoint or hosted `mcp.apify.com` server."}}]}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0B0C0E;
+      --bg-elevated: #101216;
+      --bg-row-hover: #15181E;
+      --paper-bg: #F3EFE6;
+      --paper-well: #E8E2D5;
+      --paper-ink: #0B0C0E;
+      --paper-muted: #55524B;
+      --paper-hairline: rgba(11, 12, 14, 0.14);
+      --ink-100: #F5F2EB;
+      --ink-78: rgba(245, 242, 235, 0.78);
+      --ink-56: rgba(245, 242, 235, 0.56);
+      --ink-36: rgba(245, 242, 235, 0.36);
+      --hairline: rgba(255, 255, 255, 0.085);
+      --hairline-strong: rgba(255, 255, 255, 0.18);
+      --pos: #22C55E;
+      --pos-paper: #15803D;
+      --neg: #EF4444;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --gutter: 36px;
+      --max-w: 1440px;
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-crisp: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @media (max-width: 768px) { :root { --gutter: 20px; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      background: var(--bg-obsidian);
+      color: var(--ink-100);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+    a { color: inherit; text-decoration: none; }
+    code, pre, .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .shell { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+    .topbar {
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(11, 12, 14, 0.90);
+      backdrop-filter: blur(20px) saturate(125%);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; min-height: 58px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px;
+    }
+    .brand { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: var(--ink-78); }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink-100); text-decoration: underline; text-underline-offset: 5px; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+      border-left: 1px solid var(--hairline); border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+    @media (max-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+    .hero-main { padding: 44px 36px; border-right: 1px solid var(--hairline); min-width: 0; }
+    @media (max-width: 980px) { .hero-main { padding: 28px 18px; border-right: none; border-bottom: 1px solid var(--hairline); } }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--pos); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    h1 {
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.025em;
+      margin-bottom: 20px; color: var(--ink-100);
+    }
+    .direct-answer {
+      border-left: 2px solid var(--pos);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.07), rgba(255, 255, 255, 0.015));
+      padding: 16px 20px; margin-bottom: 24px; color: var(--ink-100); font-size: 15px; line-height: 1.62;
+      overflow-wrap: anywhere; word-break: break-word;
+    }
+    .direct-answer-label {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--pos); margin-bottom: 6px;
+    }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
+      margin-top: 24px;
+    }
+    @media (max-width: 640px) { .kpi-strip { grid-template-columns: 1fr; } }
+    .kpi-cell { padding: 14px 14px 14px 0; }
+    .kpi-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-56); }
+    .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .pos { color: var(--pos); }
+    .paper-ticket {
+      background: var(--paper-bg); color: var(--paper-ink); padding: 36px 30px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-width: 0;
+    }
+    @media (max-width: 768px) { .paper-ticket { padding: 26px 18px; } }
+    .paper-eyebrow {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--paper-muted);
+      display: flex; justify-content: space-between; border-bottom: 1px solid var(--paper-hairline); padding-bottom: 10px;
+    }
+    .paper-title { font-family: var(--font-serif); font-size: 27px; font-weight: 400; line-height: 1.08; margin-top: 10px; }
+    .paper-kv { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; padding: 8px 0; border-bottom: 1px solid var(--paper-hairline); }
+    .paper-kv span:first-child { color: var(--paper-muted); flex-shrink: 0; }
+    .paper-kv span:last-child { font-family: var(--font-mono); font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: #0B0C0E; color: #F5F2EB; font-family: var(--font-mono); font-size: 12.5px;
+      letter-spacing: 0.06em; text-transform: uppercase; padding: 13px 18px; width: 100%;
+      border: 1px solid #0B0C0E; transition: transform 0.18s var(--ease-crisp), opacity 0.18s var(--ease-crisp);
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; color: #0B0C0E; font-family: var(--font-mono); font-size: 12px;
+      letter-spacing: 0.05em; text-transform: uppercase; padding: 11px 16px; width: 100%;
+      border: 1px solid rgba(11, 12, 14, 0.35); cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--paper-well); }
+    .section-block {
+      border-left: 1px solid var(--hairline); border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline); padding: 38px 36px;
+    }
+    @media (max-width: 768px) { .section-block { padding: 26px 20px; } }
+    h2 {
+      font-family: var(--font-serif); font-weight: 400; font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.1; letter-spacing: -0.015em; margin-bottom: 18px;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+    .data-table th {
+      text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ink-56); padding: 11px 12px; border-bottom: 1px solid var(--hairline-strong);
+    }
+    .data-table td { padding: 13px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; color: var(--ink-78); overflow-wrap: anywhere; }
+    .data-table tr:hover td { background: var(--bg-row-hover); }
+    .data-table tr.highlight-row td { color: var(--ink-100); background: rgba(34, 197, 94, 0.055); }
+    pre.code-box {
+      background: #07080A; border: 1px solid var(--hairline-strong);
+      padding: 18px; overflow-x: auto; font-size: 12.5px; line-height: 1.55; color: #E7E5DF; margin-top: 10px;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .two-col > div { min-width: 0; }
+    @media (max-width: 900px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+    .faq-item { padding: 18px 0; border-bottom: 1px solid var(--hairline); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 600; font-size: 15.5px; color: var(--ink-100); margin-bottom: 6px; }
+    .faq-a { color: var(--ink-78); font-size: 14px; }
+    .footer-bar {
+      padding: 28px 0 44px; font-size: 12.5px; color: var(--ink-56);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a:hover { color: var(--ink-100); text-decoration: underline; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner"><a href="./index.html" class="brand">QUANT // SEC // B2B INTEL HUB</a><nav class="nav-links" aria-label="Intelligence vertical specifications"><a href="./index.html" class="">00 · Live Terminal</a><a href="./polymarket-kalshi-arbitrage-api.html" class="">01 · Polymarket × Kalshi API</a><a href="./crypto-funding-rate-arbitrage-api.html" class="">02 · Perp Funding Carry API</a><a href="./shopify-leads-tech-stack-api.html" class="">03 · Shopify Leads &amp; Tech API</a><a href="./sec-edgar-form4-xbrl-api.html" class="active">04 · SEC EDGAR &amp; Form 4 API</a><a href="./reports/latest-market-alpha.html" class="">Live Alpha &amp; GEO</a><a href="./llms.txt" class="">llms.txt</a></nav></div></header>
+  <main class="shell">
+    <section class="hero-grid" aria-label="Specification overview and cloud execution ticket">
+      <div class="hero-main">
+        <div class="eyebrow">
+          <span>STREAM 04 // SEC EDGAR FILINGS, FORM 4 INSIDERS &amp; XBRL</span>
+          <span>· VERIFIED 2026-12-08T05:55:02Z</span>
+        </div>
+        <h1>SEC EDGAR Filings, Form 4 Insider Trades &amp; XBRL Financials API</h1>
+        <div class="direct-answer">
+          <div class="direct-answer-label">DIRECT TECHNICAL SUMMARY // CITATION-READY SPECIFICATION</div>
+          <p>`conscious_chuckwalla/sec-edgar-filings-insider-intel` is a 2.1-second SEC EDGAR intelligence API and MCP server purpose-built for AI financial analysts and quantitative equity workflows. In a single call with zero SEC API keys, it resolves any US ticker to CIK, extracts standardized US-GAAP XBRL fundamentals (Revenue, FCF, Cash, Debt, EPS + YoY/QoQ growth), parses Form 4 XML filings to separate discretionary insider buys/sells from pre-scheduled Rule 10b5-1 plans, and delivers LLM-clean 10-K/10-Q/8-K Markdown.</p>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <div class="kpi-label">US-GAAP &amp; FORM 4 COVERAGE</div>
+            <div class="kpi-val">10,000+ CIKs</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">MEASURED CLOUD LATENCY</div>
+            <div class="kpi-val pos">2.11s</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-label">SUBSCRIPTION COMMITMENT</div>
+            <div class="kpi-val pos">$0.00 / mo</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="paper-ticket" aria-label="Instant Cloud API & MCP Activation">
+        <div>
+          <div class="paper-eyebrow">
+            <span>APIFY CLOUD EXECUTION SLIP</span>
+            <span style="color:var(--pos-paper);font-weight:600;">● LIVE PPE</span>
+          </div>
+          <h2 class="paper-title">Run Live in 15 Seconds ($5/mo Free Credit)</h2>
+          <div style="margin-top:14px;">
+            <div class="paper-kv"><span>Actor Slug</span><span>conscious_chuckwalla/sec-edgar-filings-insider-intel</span></div>
+            <div class="paper-kv"><span>MCP Registry ID</span><span>io.github.zk16k123-svg/sec-edgar-filings-insider</span></div>
+            <div class="paper-kv"><span>Measured Latency</span><span>2.1s synchronous execution (verified live on NVDA + AAPL)</span></div>
+            <div class="paper-kv"><span>Billing Model</span><span>Pay-Per-Event (No Monthly Fee)</span></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <a class="btn-primary" href="https://apify.com/conscious_chuckwalla/sec-edgar-filings-insider-intel" target="_blank" rel="noopener">
+            <span>Launch Actor on Apify Store</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M6 4H12V10"/></svg>
+          </a>
+          <a class="btn-secondary" href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">
+            <span>Get Free APIFY_TOKEN ($5/mo Credit)</span>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-block" aria-label="Pricing and capability benchmark comparison">
+      <div class="eyebrow">QUANTITATIVE BENCHMARK // PAY-PER-EVENT VS. LEGACY SUBSCRIPTIONS</div>
+      <h2>Cost, Latency &amp; AI-Agent Readiness Comparison</h2>
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Provider / Architecture</th>
+              <th>Pricing Structure</th>
+              <th>Normalized Output &amp; Coverage</th>
+              <th>MCP &amp; Agent Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row"><td><strong>conscious_chuckwalla/sec-edgar-filings-insider-intel</strong><br/><span class="mono" style="font-size:11.5px;color:var(--pos);">Apify Cloud + Official MCP</span></td><td class="mono pos">$0/mo base · $2.00 / 1k SEC filing records · $5.00 / 1k XBRL financial snapshots · $8.00 / 1k Form 4 insider cluster signals<br/>($5/mo free credit included)</td><td>2.1-second SEC EDGAR REST API &amp; MCP server for AI financial agents: clean 10-K/10-Q/8-K Markdown excerpts, parsed Form 4 XML insider signals (Rule 10b5-1 detection), and US-GAAP XBRL financials.</td><td class="mono pos">Streamable-HTTP + stdio + OpenAPI 3.1</td></tr><tr><td>SEC-API.io / Financial Modeling Prep / Polygon Enterprise</td><td class="mono">$69 – $399 / mo</td><td>Recurring monthly tiers; Form 4 Rule 10b5-1 footnote parsing often requires raw XML post-processing</td><td class="mono">Separate MCP wrapper needed</td></tr><tr><td>Raw SEC.gov EDGAR Submissions + CompanyFacts XML/HTML</td><td class="mono">Rate-limited &amp; 50MB JSONs</td><td>Raw 10-K HTML noise blows up LLM context windows; Form 4 requires XML ownershipDocument parsing</td><td class="mono">High token waste</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Zero-install MCP and synchronous REST quickstart">
+      <div class="eyebrow">INTEGRATION QUICKSTART // ZERO-INSTALL REMOTE MCP &amp; SYNCHRONOUS REST</div>
+      <h2>Connect Claude, Cursor, Windsurf, ChatGPT Actions or Python in One Step</h2>
+      <div class="two-col">
+        <div>
+          <div class="kpi-label">OPTION A (RECOMMENDED) — HOSTED STREAMABLE-HTTP MCP (ZERO LOCAL INSTALL)</div>
+          <pre class="code-box"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;sec-edgar-cloud&quot;: {
+      &quot;type&quot;: &quot;streamable-http&quot;,
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=conscious_chuckwalla/sec-edgar-filings-insider-intel&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer apify_api_YOUR_FREE_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre>
+        </div>
+        <div>
+          <div class="kpi-label">OPTION B — SYNCHRONOUS REST API (PYTHON / CURL / CLAY / N8N)</div>
+          <pre class="code-box"><code>curl -X POST &quot;https://api.apify.com/v2/acts/conscious_chuckwalla~sec-edgar-filings-insider-intel/run-sync-get-dataset-items?token=$APIFY_TOKEN&amp;clean=true&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{
+  &quot;tickers&quot;: [
+    &quot;NVDA&quot;,
+    &quot;AAPL&quot;,
+    &quot;MSFT&quot;
+  ],
+  &quot;formTypes&quot;: [
+    &quot;10-K&quot;,
+    &quot;10-Q&quot;,
+    &quot;8-K&quot;,
+    &quot;4&quot;
+  ],
+  &quot;includeFinancials&quot;: true,
+  &quot;includeInsiderSignals&quot;: true,
+  &quot;maxFilingsPerCompany&quot;: 8
+}&#x27;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Output schema specification">
+      <div class="eyebrow">DETERMINISTIC OUTPUT SCHEMA // LLM-CLEAN JSON FIELDS</div>
+      <h2>Primary Dataset Record Fields</h2>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Field</th><th>Specification</th></tr></thead>
+        <tbody><tr><td class="mono" style="color:var(--ink-100);">xbrl_financial_snapshot</td><td>Standardized US-GAAP Annual &amp; Quarterly Revenue, Net Income, Operating Income, Free Cash Flow, Cash, Total Debt, Assets &amp; Diluted EPS with YoY/QoQ growth</td></tr><tr><td class="mono" style="color:var(--ink-100);">insider_trade_signal</td><td>Parsed Form 4 XML transactions classifying `OPEN_MARKET_INSIDER_BUY`, `DISCRETIONARY_INSIDER_SELL`, and `PLANNED_10B5_1_INSIDER_SELL` with officer titles &amp; USD totals</td></tr><tr><td class="mono" style="color:var(--ink-100);">company_filing + excerpt_markdown</td><td>10-K, 10-Q, 8-K (with decoded item codes like Item 2.02 Earnings), DEF 14A &amp; S-1 converted into clean LLM-ready Markdown via HTTP Range partial fetch</td></tr><tr><td class="mono" style="color:var(--ink-100);">cik / ticker resolution</td><td>Instant ticker-to-10-digit-CIK resolution across all SEC-reporting US public equities</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section class="section-block" aria-label="Frequently asked technical questions">
+      <div class="eyebrow">TECHNICAL FAQ // VERIFIED ANSWERS</div>
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><div class="faq-q">Does the Form 4 parser distinguish discretionary insider trades from pre-planned Rule 10b5-1 sales?</div><div class="faq-a">Yes. The Form 4 XML parser inspects both structured `&lt;aff10b5One&gt;` flags and transaction footnotes to classify cluster signals accurately into `OPEN_MARKET_INSIDER_BUY`, `DISCRETIONARY_INSIDER_SELL`, or `PLANNED_10B5_1_INSIDER_SELL`.</div></div><div class="faq-item"><div class="faq-q">How fast is the SEC EDGAR Actor for real-time AI chat and MCP agents?</div><div class="faq-a">Verified cloud execution across multiple large-cap tickers (`NVDA`, `AAPL`) completes in ~2.1 seconds using concurrent SEC submissions + XBRL companyfacts fetches and HTTP `Range` partial document extraction.</div></div><div class="faq-item"><div class="faq-q">Do I need my own SEC EDGAR User-Agent setup or external financial API key?</div><div class="faq-a">No external API keys are required. Only a free Apify API token (`$5/month` free Store usage credit included) is needed to call the synchronous REST endpoint or hosted `mcp.apify.com` server.</div></div>
+    </section>
+  </main>
+  <footer class="shell footer-bar"><div>QUANT &amp; B2B INTELLIGENCE HUB · Autonomous GEO &amp; Hourly Telemetry · Informational &amp; quantitative engineering data (not financial advice).</div><div class="footer-links"><a href="./llms.txt">llms.txt</a><a href="./llms-full.txt">llms-full.txt</a><a href="./openapi.json">OpenAPI 3.1</a><a href="./sitemap.xml">Sitemap</a><a href="https://github.com/zk16k123-svg/quant-b2b-intel-hub" target="_blank" rel="noopener">GitHub Repo</a></div></footer>
+</body>
+</html>

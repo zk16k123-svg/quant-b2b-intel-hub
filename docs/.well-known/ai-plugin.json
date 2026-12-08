@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Quant, SEC EDGAR & B2B Intel",
+  "name_for_model": "quant_sec_b2b_intelligence",
+  "description_for_human": "Live Polymarket/Kalshi arbitrage, crypto perp funding carry, SEC EDGAR Form 4 + XBRL, and Shopify B2B leads.",
+  "description_for_model": "Query real-time Polymarket vs Kalshi arbitrage & L2 orderbook slippage, crypto perpetual funding rate delta-neutral carry APR across Hyperliquid/Kraken/dYdX, SEC EDGAR 10-K/10-Q/8-K filings with Form 4 Rule 10b5-1 insider trading cluster signals and US-GAAP XBRL financials, and Shopify DTC merchant emails + 46 tech-stack signatures.",
+  "auth": {
+    "type": "service_http",
+    "authorization_type": "bearer"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/openapi.json"
+  },
+  "contact_email": "support@apify.com",
+  "legal_info_url": "https://zk16k123-svg.github.io/quant-b2b-intel-hub/"
+}

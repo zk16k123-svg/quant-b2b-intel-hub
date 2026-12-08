@@ -1,0 +1,24 @@
+# Quant & B2B Intelligence Hub (Apify Cloud APIs & Official MCP Servers)
+
+> Real-time institutional market, SEC EDGAR, and B2B ecommerce intelligence suite for AI Agents, MCP clients (Claude, Cursor, Windsurf, Cline, OpenAI), and quantitative developers. Pay-per-event ($0/month subscription; $5/month free Apify Store credit included). Live empirical telemetry as of 2026-12-08T05:55:02Z: 2,264 prediction contracts scanned (peak spread +930.0 bps) and 421 perpetual futures scanned (peak delta-neutral carry +237.42% net APR).
+
+## Zero-Install Hosted Cloud MCP (Recommended for Claude, Cursor, Windsurf, VS Code & Agents)
+
+- Hosted Streamable-HTTP MCP Endpoint (All 4 Tools): `https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel`
+- Required Header: `Authorization: Bearer <APIFY_TOKEN>` (Get a free token with $5/mo credit in 15s at https://console.apify.com/settings/integrations)
+- Official Global MCP Registry Namespace: `io.github.zk16k123-svg/*` (5 verified servers)
+
+## Commercial Pay-Per-Event APIs & Dedicated Documentation
+
+- [Polymarket & Kalshi Arbitrage, Odds & L2 Orderbook API](https://zk16k123-svg.github.io/quant-b2b-intel-hub/polymarket-kalshi-arbitrage-api.html): Synchronous Polymarket & Kalshi arbitrage REST API and MCP server: scans 3,400+ active contracts, L2 CLOB $1,000 VWAP slippage, NegRisk sum-to-one baskets & yield bonds in <7s with $0 monthly subscription. Apify Store: https://apify.com/conscious_chuckwalla/prediction-market-arb-intel | Hosted MCP: `https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel`
+- [Crypto Perpetual Funding Rate & Delta-Neutral Carry API](https://zk16k123-svg.github.io/quant-b2b-intel-hub/crypto-funding-rate-arbitrage-api.html): Sub-4s crypto funding rate arbitrage REST API & MCP server: normalizes 650+ perpetual markets across Hyperliquid, Kraken Futures & dYdX v4 into OI-filtered delta-neutral net APR & USD carry yields. Apify Store: https://apify.com/conscious_chuckwalla/crypto-funding-rate-carry-arb | Hosted MCP: `https://mcp.apify.com?tools=conscious_chuckwalla/crypto-funding-rate-carry-arb`
+- [Shopify Store Leads, Verified Emails & Tech Stack API](https://zk16k123-svg.github.io/quant-b2b-intel-hub/shopify-leads-tech-stack-api.html): Real-time Shopify B2B lead generation REST API & MCP server: extracts verified merchant emails, social profiles, SKU/AOV catalog pricing, and 46+ SaaS/pixel signatures ($2–$4/1k leads, $0/mo). Apify Store: https://apify.com/conscious_chuckwalla/shopify-leads-tech-stack-intel | Hosted MCP: `https://mcp.apify.com?tools=conscious_chuckwalla/shopify-leads-tech-stack-intel`
+- [SEC EDGAR Filings, Form 4 Insider Trades & XBRL Financials API](https://zk16k123-svg.github.io/quant-b2b-intel-hub/sec-edgar-form4-xbrl-api.html): 2.1-second SEC EDGAR REST API & MCP server for AI financial agents: clean 10-K/10-Q/8-K Markdown excerpts, parsed Form 4 XML insider signals (Rule 10b5-1 detection), and US-GAAP XBRL financials. Apify Store: https://apify.com/conscious_chuckwalla/sec-edgar-filings-insider-intel | Hosted MCP: `https://mcp.apify.com?tools=conscious_chuckwalla/sec-edgar-filings-insider-intel`
+
+## Machine-Readable Specifications & Live Empirical Reports
+
+- [Full LLM Technical Reference & Schemas (llms-full.txt)](https://zk16k123-svg.github.io/quant-b2b-intel-hub/llms-full.txt): Complete parameters, JSON schemas, competitor pricing comparisons, and cURL/Python/MCP examples.
+- [OpenAPI 3.1.0 Specification (openapi.json)](https://zk16k123-svg.github.io/quant-b2b-intel-hub/openapi.json): Direct import for ChatGPT Custom GPT Actions, OpenAI Agents, LangChain, CrewAI, Dify, and n8n.
+- [Live Hourly Market Alpha & GEO Telemetry Report](https://zk16k123-svg.github.io/quant-b2b-intel-hub/reports/latest-market-alpha.html): Markdown mirror at `https://zk16k123-svg.github.io/quant-b2b-intel-hub/reports/latest-market-alpha.md`.
+- [Interactive Multi-Venue Terminal](https://zk16k123-svg.github.io/quant-b2b-intel-hub/): Live browser cockpit and notional carry calculator.
+- [GitHub Repository & Python Stdlib MCP Fallback](https://github.com/zk16k123-svg/quant-b2b-intel-hub): Open-source MIT bridge.

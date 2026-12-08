@@ -1,0 +1,34 @@
+[
+  {
+    "timestamp_utc": "2026-12-08T07:38:00Z",
+    "actor": "conscious_chuckwalla/prediction-market-arb-intel",
+    "action": "INITIALIZED_EMPIRICAL_BENCHMARK",
+    "variant_id": "empirical_benchmark_first",
+    "total_users": 2,
+    "total_runs": 3
+  },
+  {
+    "timestamp_utc": "2026-12-08T07:38:00Z",
+    "actor": "conscious_chuckwalla/crypto-funding-rate-carry-arb",
+    "action": "INITIALIZED_EMPIRICAL_BENCHMARK",
+    "variant_id": "empirical_benchmark_first",
+    "total_users": 2,
+    "total_runs": 3
+  },
+  {
+    "timestamp_utc": "2026-12-08T07:38:00Z",
+    "actor": "conscious_chuckwalla/shopify-leads-tech-stack-intel",
+    "action": "INITIALIZED_EMPIRICAL_BENCHMARK",
+    "variant_id": "empirical_benchmark_first",
+    "total_users": 2,
+    "total_runs": 3
+  },
+  {
+    "timestamp_utc": "2026-12-08T07:38:00Z",
+    "actor": "conscious_chuckwalla/sec-edgar-filings-insider-intel",
+    "action": "INITIALIZED_EMPIRICAL_BENCHMARK",
+    "variant_id": "empirical_benchmark_first",
+    "total_users": 1,
+    "total_runs": 2
+  }
+]

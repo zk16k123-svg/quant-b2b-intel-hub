@@ -37,3 +37,4 @@ jobs:
           ./mcp-publisher publish registry_manifests/prediction-market-arb.json
           ./mcp-publisher publish registry_manifests/crypto-funding-carry.json
           ./mcp-publisher publish registry_manifests/shopify-leads-tech-stack.json
+          ./mcp-publisher publish registry_manifests/sec-edgar-filings-insider.json

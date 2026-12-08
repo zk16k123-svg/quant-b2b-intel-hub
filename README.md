@@ -31,11 +31,40 @@ Real-time institutional market intelligence terminal and **Model Context Protoco
 
 ---
 
-## MCP Server Setup (Claude Desktop / Cursor / Windsurf / Cline)
+## MCP Server Setup (Claude Desktop / Cursor / Windsurf / VS Code / Cline)
 
-Grab your free Apify API token at **[console.apify.com/settings/integrations](https://console.apify.com/settings/integrations)** to unlock full real-time dataset runs across all 3,400+ prediction contracts, 650+ perpetuals, and live Shopify store leads.
+Grab your free Apify API token (`$5/month` free Apify Store credit automatically included on every free account!) at **[console.apify.com/settings/integrations](https://console.apify.com/settings/integrations)** to unlock full real-time dataset runs across all 3,400+ prediction contracts, 650+ perpetuals, SEC EDGAR Form 4 + XBRL filings, and live Shopify store leads.
 
-### Option A: Zero-Install via `uvx` (Recommended)
+### Option 0: Zero-Install Hosted Cloud Streamable-HTTP MCP (Recommended — Instant Cloud Execution)
+
+No local Python, Git, or Docker install required—connect Claude, Cursor, Windsurf, VS Code Copilot, or Cline straight to Apify's hosted MCP gateway:
+
+```json
+{
+  "mcpServers": {
+    "quant-sec-b2b-cloud": {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel",
+      "headers": {
+        "Authorization": "Bearer apify_api_YOUR_FREE_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### AI / LLM Machine-Readable Specifications (GEO & OpenAPI 3.1)
+
+- **LLM Directory (`llmstxt.org`)**: [`https://zk16k123-svg.github.io/quant-b2b-intel-hub/llms.txt`](https://zk16k123-svg.github.io/quant-b2b-intel-hub/llms.txt) · Full Technical Reference: [`llms-full.txt`](https://zk16k123-svg.github.io/quant-b2b-intel-hub/llms-full.txt)
+- **OpenAPI 3.1.0 Spec (Custom GPT Actions / LangChain / Dify / n8n)**: [`openapi.json`](https://zk16k123-svg.github.io/quant-b2b-intel-hub/openapi.json)
+- **Live Hourly Alpha & Autonomous GEO Dashboard**: [`reports/latest-market-alpha.html`](https://zk16k123-svg.github.io/quant-b2b-intel-hub/reports/latest-market-alpha.html)
+- **Dedicated Specification & Benchmark Pages**:
+  1. [Polymarket & Kalshi Arbitrage & L2 Slippage API](https://zk16k123-svg.github.io/quant-b2b-intel-hub/polymarket-kalshi-arbitrage-api.html)
+  2. [Crypto Perpetual Funding Rate & Delta-Neutral Carry API](https://zk16k123-svg.github.io/quant-b2b-intel-hub/crypto-funding-rate-arbitrage-api.html)
+  3. [Shopify Store Leads, Verified Emails & 46+ Tech Stack API](https://zk16k123-svg.github.io/quant-b2b-intel-hub/shopify-leads-tech-stack-api.html)
+  4. [SEC EDGAR Filings, Form 4 Rule 10b5-1 & US-GAAP XBRL API](https://zk16k123-svg.github.io/quant-b2b-intel-hub/sec-edgar-form4-xbrl-api.html)
+
+### Option A: Local Bridge via `uvx`
 
 Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 

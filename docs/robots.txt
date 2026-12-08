@@ -1,0 +1,54 @@
+# Quant & B2B Intelligence Hub — AI Search, RAG & Generative Engine Policy
+# LLMs-Txt: https://zk16k123-svg.github.io/quant-b2b-intel-hub/llms.txt
+# LLMs-Full: https://zk16k123-svg.github.io/quant-b2b-intel-hub/llms-full.txt
+# OpenAPI-3.1: https://zk16k123-svg.github.io/quant-b2b-intel-hub/openapi.json
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: ExaBot
+Allow: /
+
+User-agent: PhindBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://zk16k123-svg.github.io/quant-b2b-intel-hub/sitemap.xml
