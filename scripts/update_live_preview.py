@@ -77,6 +77,18 @@ APIFY_ACTORS = {
         "status": "LIVE",
         "full_scope": "Verified merchant contacts, social handles, 40+ detected SaaS/pixel signatures, SKU catalog & AOV tiers",
     },
+    "sec_edgar_filings_intel": {
+        "actor_id": "conscious_chuckwalla/sec-edgar-filings-insider-intel",
+        "api_slug": "conscious_chuckwalla~sec-edgar-filings-insider-intel",
+        "title": "SEC EDGAR Filings, Form 4 Insider Trades & XBRL Financials",
+        "store_url": "https://apify.com/conscious_chuckwalla/sec-edgar-filings-insider-intel",
+        "api_run_sync_url": (
+            "https://api.apify.com/v2/acts/conscious_chuckwalla~sec-edgar-filings-insider-intel"
+            "/run-sync-get-dataset-items"
+        ),
+        "status": "LIVE",
+        "full_scope": "Sub-4s 10-K/10-Q/8-K Markdown excerpts, parsed Form 4 XML insider signals (10b5-1 detection) & US-GAAP XBRL financials",
+    },
 }
 
 KALSHI_FLAGSHIP_SERIES = (
@@ -667,12 +679,26 @@ def build_prediction_intel(
             if len(combined_spreads) >= 8:
                 break
 
+    combined_spreads.sort(key=lambda x: (x["edge_bps"], x["volume_24h_usd"]), reverse=True)
+    gated_spreads: list[dict[str, Any]] = []
+    for idx, sp in enumerate(combined_spreads[:6]):
+        row = dict(sp)
+        if idx < 4:
+            row["locked_preview"] = True
+            row["title"] = f"[LOCKED ALPHA #{idx + 1}] {sp['category']} {sp['signal_type']} — Set APIFY_TOKEN to reveal contract"
+            row["leg_a"] = "[LOCKED — Unlock via Apify Cloud / MCP]"
+            row["leg_b"] = "[LOCKED — $5/mo Free Apify Credit Included]"
+            row["url"] = APIFY_ACTORS["prediction_market_arb"]["store_url"]
+        else:
+            row["locked_preview"] = False
+        gated_spreads.append(row)
+
     return {
         "polymarket_contracts_scanned": len(pm_contracts),
         "kalshi_contracts_scanned": len(ka_contracts),
         "total_contracts_scanned": len(pm_contracts) + len(ka_contracts),
-        "top_contracts": top_8_contracts,
-        "top_spreads": combined_spreads[:8],
+        "top_contracts": top_8_contracts[:2],
+        "top_spreads": gated_spreads,
     }
 
 
@@ -882,6 +908,21 @@ def compute_perp_carry_spreads(
                 }
             )
 
+    gated_carry: list[dict[str, Any]] = []
+    for idx, sp in enumerate(best_per_symbol[:6]):
+        row = dict(sp)
+        if idx < 4:
+            row["locked_preview"] = True
+            row["symbol"] = f"LOCKED-#{idx + 1}"
+            row["short_venue"] = "LOCKED (APIFY_TOKEN)"
+            row["long_venue"] = "LOCKED (APIFY_TOKEN)"
+            row["short_raw_symbol"] = "LOCKED"
+            row["long_raw_symbol"] = "LOCKED"
+            row["mark_price_usd"] = None
+        else:
+            row["locked_preview"] = False
+        gated_carry.append(row)
+
     return {
         "hyperliquid_markets_scanned": len(hl_perps),
         "kraken_markets_scanned": len(kr_perps),
@@ -890,8 +931,8 @@ def compute_perp_carry_spreads(
         "qualified_multi_venue_symbols": len(by_symbol),
         "fee_drag_assumption_apr_pct": ANNUALIZED_EXEC_FEE_DRAG_PCT,
         "min_venue_oi_filter_usd": MIN_VENUE_OI_USD,
-        "top_carry_spreads": best_per_symbol[:10],
-        "major_benchmarks": benchmarks,
+        "top_carry_spreads": gated_carry,
+        "major_benchmarks": benchmarks[:3],
     }
 
 
