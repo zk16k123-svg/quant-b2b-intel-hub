@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "evaluated_at_utc": "2026-12-08T15:17:41Z",
+  "evaluated_at_utc": "2026-12-08T16:19:55Z",
   "rotation_cooldown_hours": 24.0,
   "site_base_url": "https://zk16k123-svg.github.io/quant-b2b-intel-hub",
   "hosted_cloud_mcp_url": "https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel",
@@ -11,12 +11,12 @@
     "watchers": 0
   },
   "live_market_citations": {
-    "feed_updated_at_utc": "2026-12-08T15:17:40Z",
-    "total_live_markets_ingested": 3257,
-    "prediction_contracts_scanned": 2836,
+    "feed_updated_at_utc": "2026-12-08T16:19:53Z",
+    "total_live_markets_ingested": 3313,
+    "prediction_contracts_scanned": 2892,
     "perp_contracts_scanned": 421,
-    "peak_perp_carry_net_apr_pct": 287.99,
-    "peak_prediction_edge_bps": 970.0
+    "peak_perp_carry_net_apr_pct": 197.07,
+    "peak_prediction_edge_bps": 340.0
   },
   "fleet_totals": {
     "published_ppe_actors": 4,
@@ -39,7 +39,7 @@
       "active_variant_index": 0,
       "active_variant_id": "empirical_benchmark_first",
       "last_rotated_at_utc": "2026-12-08T07:38:00Z",
-      "hours_on_active_variant": 7.66,
+      "hours_on_active_variant": 8.7,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
@@ -60,7 +60,7 @@
       "active_variant_index": 0,
       "active_variant_id": "empirical_benchmark_first",
       "last_rotated_at_utc": "2026-12-08T07:38:00Z",
-      "hours_on_active_variant": 7.66,
+      "hours_on_active_variant": 8.7,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
@@ -81,7 +81,7 @@
       "active_variant_index": 0,
       "active_variant_id": "empirical_benchmark_first",
       "last_rotated_at_utc": "2026-12-08T07:38:00Z",
-      "hours_on_active_variant": 7.66,
+      "hours_on_active_variant": 8.7,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
@@ -102,7 +102,7 @@
       "active_variant_index": 0,
       "active_variant_id": "empirical_benchmark_first",
       "last_rotated_at_utc": "2026-12-08T07:38:00Z",
-      "hours_on_active_variant": 7.66,
+      "hours_on_active_variant": 8.7,
       "variant_baseline_users": 1,
       "variant_baseline_runs": 2,
       "delta_users_on_variant": 0,
@@ -111,7 +111,7 @@
     }
   },
   "indexnow": {
-    "last_push_utc": "2026-12-08T15:17:41Z",
+    "last_push_utc": "2026-12-08T16:19:55Z",
     "last_http_status": 200,
     "detail": "OK (9 URLs pushed)"
   }
