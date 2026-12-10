@@ -1,6 +1,6 @@
 # Quant & B2B Intelligence Hub (Apify Cloud APIs & Official MCP Servers)
 
-> Real-time institutional market, SEC EDGAR, and B2B ecommerce intelligence suite for AI Agents, MCP clients (Claude, Cursor, Windsurf, Cline, OpenAI), and quantitative developers. Pay-per-event ($0/month subscription; $5/month free Apify Store credit included). Live empirical telemetry as of 2026-12-10T04:23:49Z: 2,473 prediction contracts scanned (peak spread +345.0 bps) and 421 perpetual futures scanned (peak delta-neutral carry +167.71% net APR).
+> Real-time institutional market, SEC EDGAR, and B2B ecommerce intelligence suite for AI Agents, MCP clients (Claude, Cursor, Windsurf, Cline, OpenAI), and quantitative developers. Pay-per-event ($0/month subscription; $5/month free Apify Store credit included). Live empirical telemetry as of 2026-12-10T05:22:13Z: 2,646 prediction contracts scanned (peak spread +345.0 bps) and 421 perpetual futures scanned (peak delta-neutral carry +308.24% net APR).
 
 ## Zero-Install Hosted Cloud MCP (Recommended for Claude, Cursor, Windsurf, VS Code & Agents)
 
