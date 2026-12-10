@@ -1,6 +1,6 @@
 # Quant & B2B Intelligence Hub — Complete LLM & AI-Agent Technical Reference (`llms-full.txt`)
 
-Last Verified & Auto-Updated (UTC): 2026-12-10T14:21:39Z
+Last Verified & Auto-Updated (UTC): 2026-12-10T15:19:48Z
 Canonical Domain: https://zk16k123-svg.github.io/quant-b2b-intel-hub/
 OpenAPI 3.1 Spec: https://zk16k123-svg.github.io/quant-b2b-intel-hub/openapi.json
 Hosted Streamable-HTTP MCP: https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel
@@ -17,16 +17,16 @@ Hosted Streamable-HTTP MCP: https://mcp.apify.com?tools=conscious_chuckwalla/pre
 Note: Every free Apify account automatically includes $5.00/month in free Apify Store usage credits
 (https://console.apify.com/settings/integrations), enabling immediate zero-card production testing across all 4 endpoints.
 
-## 2. Live Empirical Market Telemetry Snapshot (2026-12-10T14:21:39Z)
+## 2. Live Empirical Market Telemetry Snapshot (2026-12-10T15:19:48Z)
 
-- Active Prediction Market Contracts Normalized: 4,497 (Polymarket Gamma + Kalshi v2)
-- Peak Verified Prediction Market Arbitrage / Yield Spread: +559.7 bps
+- Active Prediction Market Contracts Normalized: 4,043 (Polymarket Gamma + Kalshi v2)
+- Peak Verified Prediction Market Arbitrage / Yield Spread: +604.5 bps
 - Active Perpetual Futures Contracts Scanned: 421 (Hyperliquid, Kraken Futures, dYdX v4)
-- Peak Verified OI-Filtered Delta-Neutral Carry Net APR: +144.70% APR (after 85 bps fee drag)
+- Peak Verified OI-Filtered Delta-Neutral Carry Net APR: +221.30% APR (after 85 bps fee drag)
 - Major Perpetual Funding Rate Benchmarks:
-  - BTC: Hyperliquid=10.95% APR | Kraken Futures=-1.14% APR | dYdX v4=-0.03% APR (Combined OI=$2,231,940,438)
-  - ETH: Hyperliquid=8.16% APR | Kraken Futures=-33.77% APR | dYdX v4=17.85% APR (Combined OI=$1,168,708,553)
-  - SOL: Hyperliquid=2.04% APR | Kraken Futures=-4.24% APR | dYdX v4=0.0% APR (Combined OI=$277,555,628)
+  - BTC: Hyperliquid=-2.07% APR | Kraken Futures=2.03% APR | dYdX v4=22.92% APR (Combined OI=$2,194,127,575)
+  - ETH: Hyperliquid=-6.71% APR | Kraken Futures=-18.69% APR | dYdX v4=-4.05% APR (Combined OI=$1,138,203,129)
+  - SOL: Hyperliquid=-1.4% APR | Kraken Futures=6.97% APR | dYdX v4=0.0% APR (Combined OI=$273,366,972)
 
 ## 3. Fastest Integration: Zero-Install Hosted Cloud MCP (`mcp.apify.com`)
 
