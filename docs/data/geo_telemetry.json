@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "evaluated_at_utc": "2026-12-10T08:26:11Z",
+  "evaluated_at_utc": "2026-12-10T09:22:49Z",
   "rotation_cooldown_hours": 24.0,
   "site_base_url": "https://zk16k123-svg.github.io/quant-b2b-intel-hub",
   "hosted_cloud_mcp_url": "https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel",
@@ -11,12 +11,12 @@
     "watchers": 0
   },
   "live_market_citations": {
-    "feed_updated_at_utc": "2026-12-10T08:26:10Z",
-    "total_live_markets_ingested": 2912,
-    "prediction_contracts_scanned": 2491,
+    "feed_updated_at_utc": "2026-12-10T09:22:47Z",
+    "total_live_markets_ingested": 3206,
+    "prediction_contracts_scanned": 2785,
     "perp_contracts_scanned": 421,
-    "peak_perp_carry_net_apr_pct": 148.47,
-    "peak_prediction_edge_bps": 1363.6
+    "peak_perp_carry_net_apr_pct": 187.57,
+    "peak_prediction_edge_bps": 775.9
   },
   "fleet_totals": {
     "published_ppe_actors": 4,
@@ -39,12 +39,12 @@
       "active_variant_index": 2,
       "active_variant_id": "mcp_zero_install_first",
       "last_rotated_at_utc": "2026-12-10T08:26:11Z",
-      "hours_on_active_variant": 0.0,
+      "hours_on_active_variant": 0.94,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
       "delta_runs_on_variant": 0,
-      "optimizer_decision": "AUTO_ROTATED (cost_replacement_first -> mcp_zero_install_first)"
+      "optimizer_decision": "HOLD_COOLDOWN"
     },
     "funding": {
       "actor_slug": "conscious_chuckwalla/crypto-funding-rate-carry-arb",
@@ -60,12 +60,12 @@
       "active_variant_index": 2,
       "active_variant_id": "mcp_zero_install_first",
       "last_rotated_at_utc": "2026-12-10T08:26:11Z",
-      "hours_on_active_variant": 0.0,
+      "hours_on_active_variant": 0.94,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
       "delta_runs_on_variant": 0,
-      "optimizer_decision": "AUTO_ROTATED (cost_replacement_first -> mcp_zero_install_first)"
+      "optimizer_decision": "HOLD_COOLDOWN"
     },
     "shopify": {
       "actor_slug": "conscious_chuckwalla/shopify-leads-tech-stack-intel",
@@ -81,12 +81,12 @@
       "active_variant_index": 2,
       "active_variant_id": "mcp_zero_install_first",
       "last_rotated_at_utc": "2026-12-10T08:26:11Z",
-      "hours_on_active_variant": 0.0,
+      "hours_on_active_variant": 0.94,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
       "delta_runs_on_variant": 0,
-      "optimizer_decision": "AUTO_ROTATED (cost_replacement_first -> mcp_zero_install_first)"
+      "optimizer_decision": "HOLD_COOLDOWN"
     },
     "sec_edgar": {
       "actor_slug": "conscious_chuckwalla/sec-edgar-filings-insider-intel",
@@ -102,16 +102,16 @@
       "active_variant_index": 2,
       "active_variant_id": "mcp_zero_install_first",
       "last_rotated_at_utc": "2026-12-10T08:26:11Z",
-      "hours_on_active_variant": 0.0,
+      "hours_on_active_variant": 0.94,
       "variant_baseline_users": 1,
       "variant_baseline_runs": 2,
       "delta_users_on_variant": 0,
       "delta_runs_on_variant": 0,
-      "optimizer_decision": "AUTO_ROTATED (cost_replacement_first -> mcp_zero_install_first)"
+      "optimizer_decision": "HOLD_COOLDOWN"
     }
   },
   "indexnow": {
-    "last_push_utc": "2026-12-10T08:26:11Z",
+    "last_push_utc": "2026-12-10T09:22:49Z",
     "last_http_status": 200,
     "detail": "OK (9 URLs pushed)"
   }
