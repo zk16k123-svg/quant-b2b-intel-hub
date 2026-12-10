@@ -1,5 +1,45 @@
 [
   {
+    "timestamp_utc": "2026-12-10T08:26:11Z",
+    "actor": "conscious_chuckwalla/prediction-market-arb-intel",
+    "action": "AUTO_ROTATE_GEO_FRAMING",
+    "from_variant": "cost_replacement_first",
+    "to_variant": "mcp_zero_install_first",
+    "reason": "0 user/run delta over 24.0h cooldown; testing next high-intent GEO citation hook",
+    "total_users": 2,
+    "total_runs": 3
+  },
+  {
+    "timestamp_utc": "2026-12-10T08:26:11Z",
+    "actor": "conscious_chuckwalla/crypto-funding-rate-carry-arb",
+    "action": "AUTO_ROTATE_GEO_FRAMING",
+    "from_variant": "cost_replacement_first",
+    "to_variant": "mcp_zero_install_first",
+    "reason": "0 user/run delta over 24.0h cooldown; testing next high-intent GEO citation hook",
+    "total_users": 2,
+    "total_runs": 3
+  },
+  {
+    "timestamp_utc": "2026-12-10T08:26:11Z",
+    "actor": "conscious_chuckwalla/shopify-leads-tech-stack-intel",
+    "action": "AUTO_ROTATE_GEO_FRAMING",
+    "from_variant": "cost_replacement_first",
+    "to_variant": "mcp_zero_install_first",
+    "reason": "0 user/run delta over 24.0h cooldown; testing next high-intent GEO citation hook",
+    "total_users": 2,
+    "total_runs": 3
+  },
+  {
+    "timestamp_utc": "2026-12-10T08:26:11Z",
+    "actor": "conscious_chuckwalla/sec-edgar-filings-insider-intel",
+    "action": "AUTO_ROTATE_GEO_FRAMING",
+    "from_variant": "cost_replacement_first",
+    "to_variant": "mcp_zero_install_first",
+    "reason": "0 user/run delta over 24.0h cooldown; testing next high-intent GEO citation hook",
+    "total_users": 1,
+    "total_runs": 2
+  },
+  {
     "timestamp_utc": "2026-12-09T08:25:55Z",
     "actor": "conscious_chuckwalla/prediction-market-arb-intel",
     "action": "AUTO_ROTATE_GEO_FRAMING",
