@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2.0",
-  "evaluated_at_utc": "2026-12-11T05:21:53Z",
+  "evaluated_at_utc": "2026-12-11T06:31:25Z",
   "rotation_cooldown_hours": 24.0,
   "site_base_url": "https://zk16k123-svg.github.io/quant-b2b-intel-hub",
   "hosted_cloud_mcp_url": "https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel",
@@ -11,12 +11,12 @@
     "watchers": 0
   },
   "live_market_citations": {
-    "feed_updated_at_utc": "2026-12-11T05:21:52Z",
-    "total_live_markets_ingested": 3967,
-    "prediction_contracts_scanned": 3546,
+    "feed_updated_at_utc": "2026-12-11T06:31:23Z",
+    "total_live_markets_ingested": 2515,
+    "prediction_contracts_scanned": 2094,
     "perp_contracts_scanned": 421,
-    "peak_perp_carry_net_apr_pct": 293.09,
-    "peak_prediction_edge_bps": 661.0
+    "peak_perp_carry_net_apr_pct": 247.44,
+    "peak_prediction_edge_bps": 695.2
   },
   "fleet_totals": {
     "published_ppe_actors": 4,
@@ -39,7 +39,7 @@
       "active_variant_index": 2,
       "active_variant_id": "mcp_zero_install_first",
       "last_rotated_at_utc": "2026-12-10T08:26:11Z",
-      "hours_on_active_variant": 20.93,
+      "hours_on_active_variant": 22.09,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
@@ -60,7 +60,7 @@
       "active_variant_index": 2,
       "active_variant_id": "mcp_zero_install_first",
       "last_rotated_at_utc": "2026-12-10T08:26:11Z",
-      "hours_on_active_variant": 20.93,
+      "hours_on_active_variant": 22.09,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
@@ -81,7 +81,7 @@
       "active_variant_index": 2,
       "active_variant_id": "mcp_zero_install_first",
       "last_rotated_at_utc": "2026-12-10T08:26:11Z",
-      "hours_on_active_variant": 20.93,
+      "hours_on_active_variant": 22.09,
       "variant_baseline_users": 2,
       "variant_baseline_runs": 3,
       "delta_users_on_variant": 0,
@@ -102,7 +102,7 @@
       "active_variant_index": 2,
       "active_variant_id": "mcp_zero_install_first",
       "last_rotated_at_utc": "2026-12-10T08:26:11Z",
-      "hours_on_active_variant": 20.93,
+      "hours_on_active_variant": 22.09,
       "variant_baseline_users": 1,
       "variant_baseline_runs": 2,
       "delta_users_on_variant": 0,
@@ -111,7 +111,7 @@
     }
   },
   "indexnow": {
-    "last_push_utc": "2026-12-11T05:21:53Z",
+    "last_push_utc": "2026-12-11T06:31:25Z",
     "last_http_status": 200,
     "detail": "OK (9 URLs pushed)"
   }
