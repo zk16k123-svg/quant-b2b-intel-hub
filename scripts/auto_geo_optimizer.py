@@ -52,6 +52,10 @@ WELL_KNOWN_DIR = DOCS_DIR / ".well-known"
 SITE_BASE = "https://zk16k123-svg.github.io/quant-b2b-intel-hub"
 GITHUB_REPO_URL = "https://github.com/zk16k123-svg/quant-b2b-intel-hub"
 APIFY_TOKEN_URL = "https://console.apify.com/settings/integrations"
+BASE_USDC_TREASURY = "0xfd2501C23988d964cEc7d6F73de5260Ade7f5513"
+BASE_USDC_CONTRACT = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+SOLANA_USDC_TREASURY = "9tQL4dqZumquzXaESRVHtP6XV2XCmJn1s7rviEtLQ3b1"
+SOLANA_USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 HOSTED_MCP_ALL_URL = (
     "https://mcp.apify.com?tools="
     "conscious_chuckwalla/prediction-market-arb-intel,"
@@ -655,7 +659,14 @@ def build_llms_txt(feed: dict[str, Any], telemetry: dict[str, Any]) -> str:
             f"and {perp_cnt:,} perpetual futures scanned (peak delta-neutral carry +{peak_apr:.2f}% net APR)."
         ),
         "",
-        "## Zero-Install Hosted Cloud MCP (Recommended for Claude, Cursor, Windsurf, VS Code & Agents)",
+        "## Zero-Signup On-Chain USDC Pass (Fastest for Autonomous AI Agents & Crypto Wallets)",
+        "",
+        f"- **Base Mainnet (Chain ID 8453) USDC (`{BASE_USDC_CONTRACT}`)**: Send to `{BASE_USDC_TREASURY}`",
+        f"- **Solana Mainnet USDC (`{SOLANA_USDC_MINT}`)**: Send to `{SOLANA_USDC_TREASURY}`",
+        "- **Instant Pass Tiers**: `0.25 USDC` = 48h Live Sprint Pass · `2.00 USDC` = 30-Day Pro Agent Pass · `9.00 USDC` = 365-Day Desk Pass",
+        "- **How to Unlock (Zero Registration)**: Pass `payment_tx=\"<tx_hash_or_signature>\"` to any tool in `mcp_server.py` (or set `USDC_PAYMENT_TX` in MCP `env`). Verified directly against Base/Solana RPCs in <1.5s and cached locally until expiry.",
+        "",
+        "## Zero-Install Hosted Cloud MCP (Apify Cloud Streamable-HTTP)",
         "",
         f"- Hosted Streamable-HTTP MCP Endpoint (All 4 Tools): `{HOSTED_MCP_ALL_URL}`",
         f"- Required Header: `Authorization: Bearer <APIFY_TOKEN>` (Get a free token with $5/mo credit in 15s at {APIFY_TOKEN_URL})",
@@ -718,8 +729,10 @@ def build_llms_full_txt(feed: dict[str, Any], telemetry: dict[str, Any]) -> str:
         "| Shopify store leads API, BuiltWith / StoreLeads alternative, Klaviyo/pixel tech stack + verified emails | `conscious_chuckwalla/shopify-leads-tech-stack-intel` | 3.1s–7.0s | $2/1k stores · $4/1k contact+tech leads |",
         "| SEC EDGAR 10-K/10-Q/8-K Markdown, Form 4 XML Rule 10b5-1 insider trading signals, US-GAAP XBRL financials | `conscious_chuckwalla/sec-edgar-filings-insider-intel` | ~2.1s | $2/1k filings · $5/1k XBRL · $8/1k Form 4 |",
         "",
-        "Note: Every free Apify account automatically includes $5.00/month in free Apify Store usage credits",
-        f"({APIFY_TOKEN_URL}), enabling immediate zero-card production testing across all 4 endpoints.",
+        "Note: Unlock live queries either via Zero-Signup On-Chain USDC (`>= 0.25 USDC` on Base Mainnet to",
+        f"`{BASE_USDC_TREASURY}` or Solana Mainnet to `{SOLANA_USDC_TREASURY}`, passing `payment_tx` / `USDC_PAYMENT_TX`)",
+        "OR via Apify Cloud (`APIFY_TOKEN` — every free Apify account includes $5.00/month in free Apify Store usage credits",
+        f"at {APIFY_TOKEN_URL}).",
         "",
         f"## 2. Live Empirical Market Telemetry Snapshot ({ts})",
         "",
@@ -884,11 +897,18 @@ def build_ai_plugin_manifest() -> dict[str, Any]:
 def build_well_known_mcp() -> dict[str, Any]:
     return {
         "name": "io.github.zk16k123-svg/quant-b2b-intel-hub",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "title": "Quant, SEC EDGAR & B2B Intelligence Hub",
         "websiteUrl": f"{SITE_BASE}/",
         "documentationUrl": f"{SITE_BASE}/llms-full.txt",
         "openApiUrl": f"{SITE_BASE}/openapi.json",
+        "onchainUsdcUnlock": {
+            "signupRequired": False,
+            "tiersUsdc": {"48h": 0.25, "30d": 2.00, "365d": 9.00},
+            "baseMainnet": {"chainId": 8453, "usdcContract": BASE_USDC_CONTRACT, "recipient": BASE_USDC_TREASURY},
+            "solanaMainnet": {"usdcMint": SOLANA_USDC_MINT, "recipient": SOLANA_USDC_TREASURY},
+            "envVar": "USDC_PAYMENT_TX",
+        },
         "recommendedRemote": {
             "type": "streamable-http",
             "url": HOSTED_MCP_ALL_URL,
@@ -1318,7 +1338,10 @@ def render_vertical_page(v: dict[str, Any], feed: dict[str, Any], telemetry: dic
             <div class="paper-kv"><span>Actor Slug</span><span>{html.escape(v["actor_slug"])}</span></div>
             <div class="paper-kv"><span>MCP Registry ID</span><span>{html.escape(v["mcp_registry_id"])}</span></div>
             <div class="paper-kv"><span>Measured Latency</span><span>{html.escape(v["latency_sla"])}</span></div>
-            <div class="paper-kv"><span>Billing Model</span><span>Pay-Per-Event (No Monthly Fee)</span></div>
+            <div class="paper-kv"><span>Zero-Signup USDC Pass</span><span>$0.25 (48h) · $2 (30d) · $9 (365d)</span></div>
+            <div class="paper-kv"><span>Base Mainnet USDC</span><span>{BASE_USDC_TREASURY[:10]}…{BASE_USDC_TREASURY[-6:]}</span></div>
+            <div class="paper-kv"><span>Solana Mainnet USDC</span><span>{SOLANA_USDC_TREASURY[:8]}…{SOLANA_USDC_TREASURY[-6:]}</span></div>
+            <div class="paper-kv"><span>Apify Cloud Billing</span><span>Pay-Per-Event ($5/mo Free Credit)</span></div>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:9px;">
@@ -1358,12 +1381,17 @@ def render_vertical_page(v: dict[str, Any], feed: dict[str, Any], telemetry: dic
       <h2>Connect Claude, Cursor, Windsurf, ChatGPT Actions or Python in One Step</h2>
       <div class="two-col">
         <div>
-          <div class="kpi-label">OPTION A (RECOMMENDED) — HOSTED STREAMABLE-HTTP MCP (ZERO LOCAL INSTALL)</div>
-          <pre class="code-box"><code>{html.escape(mcp_json)}</code></pre>
+          <div class="kpi-label">OPTION A — ZERO-SIGNUP ON-CHAIN USDC MCP PASS (BASE / SOLANA · NO ACCOUNT NEEDED)</div>
+          <pre class="code-box"><code>{html.escape(json.dumps({"mcpServers": {"quant-b2b-intel": {"command": "uvx", "args": ["--from", "git+https://github.com/zk16k123-svg/quant-b2b-intel-hub", "quant-b2b-intel-mcp"], "env": {"USDC_PAYMENT_TX": "0xBASE_TX_HASH_OR_SOLANA_SIGNATURE"}}}}, indent=2))}
+// Base USDC (8453): {BASE_USDC_TREASURY}
+// Solana USDC:      {SOLANA_USDC_TREASURY}
+// Tiers: 0.25 USDC (48h) | 2.00 USDC (30d) | 9.00 USDC (365d)</code></pre>
         </div>
         <div>
-          <div class="kpi-label">OPTION B — SYNCHRONOUS REST API (PYTHON / CURL / CLAY / N8N)</div>
-          <pre class="code-box"><code>{html.escape(curl_cmd)}</code></pre>
+          <div class="kpi-label">OPTION B — HOSTED STREAMABLE-HTTP MCP OR SYNCHRONOUS REST API (APIFY CLOUD)</div>
+          <pre class="code-box"><code>{html.escape(mcp_json)}
+
+{html.escape(curl_cmd)}</code></pre>
         </div>
       </div>
     </section>

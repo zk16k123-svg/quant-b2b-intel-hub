@@ -25,13 +25,49 @@ Real-time institutional market intelligence terminal and **Model Context Protoco
    - Queries official public read-only endpoints across **Polymarket Gamma**, **Kalshi Trade API v2**, **Hyperliquid**, **Kraken Futures**, and **dYdX v4**.
 2. **Interactive Web Terminal (`docs/index.html`)**:
    - Live cross-venue arbitrage & perpetual carry matrix, interactive notional yield calculator (`$10k` / `$50k` / `$100k` / custom), B2B Shopify lead segment explorer, and one-click MCP / Python / cURL snippets.
-3. **Dual-Tier MCP Server (`mcp_server.py`)**:
-   - **With `APIFY_TOKEN` set**: Executes synchronous on-demand cloud runs (`run-sync-get-dataset-items`) against `conscious_chuckwalla/*` for full market depth, custom keyword/tech filters, and L2 orderbook slippage.
-   - **Without `APIFY_TOKEN`**: Zero-auth fallback to the hourly `live_feed.json` preview so agents work immediately on first install.
+3. **Tri-Tier MCP Server (`mcp_server.py` v1.3.0)**:
+   - **Tier 1A — Zero-Signup On-Chain USDC Pass (`payment_tx` or `USDC_PAYMENT_TX`)**: Autonomous AI agents and developers can send **`>= 0.25 USDC`** on **Base Mainnet** or **Solana Mainnet** and pass the transaction hash/signature (`payment_tx`) to unlock 100% real-time unredacted live queries immediately—verified directly against Base/Solana RPCs in `<1.5s`, zero platform registration, zero middleman fee!
+   - **Tier 1B — With `APIFY_TOKEN` set**: Executes synchronous on-demand cloud runs (`run-sync-get-dataset-items`) against `conscious_chuckwalla/*` on Apify Cloud.
+   - **Tier 0 — Zero-Auth Teaser Preview**: Seamless fallback to the hourly `live_feed.json` preview so agents work immediately on first install.
 
 ---
 
-## MCP Server Setup (Claude Desktop / Cursor / Windsurf / VS Code / Cline)
+## Instant Zero-Signup On-Chain USDC Unlock (Built for AI Agents & Wallets)
+
+No web signup, OAuth, or credit card required. Send official Circle **USDC** on **Base Mainnet** or **Solana Mainnet**, then pass `payment_tx` to any MCP tool call (or set `USDC_PAYMENT_TX` in MCP `env`):
+
+| Network | Official USDC Contract / Mint | Treasury Recipient Address |
+|---|---|---|
+| **Base Mainnet** (`Chain ID 8453`) | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | `0xfd2501C23988d964cEc7d6F73de5260Ade7f5513` |
+| **Solana Mainnet** | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` | `9tQL4dqZumquzXaESRVHtP6XV2XCmJn1s7rviEtLQ3b1` |
+
+| Pass Tier | Minimum Transfer | Duration | Scope |
+|---|---:|---:|---|
+| **`48h_sprint_pass`** | **`0.25 USDC`** | **48 Hours** | Unlimited live queries across all 4 intelligence engines |
+| **`30d_pro_agent_pass`** | **`2.00 USDC`** | **30 Days** | Unlimited live queries across all 4 intelligence engines |
+| **`365d_institutional_desk_pass`** | **`9.00 USDC`** | **365 Days** | Unlimited live queries across all 4 intelligence engines |
+
+```json
+{
+  "mcpServers": {
+    "quant-b2b-intel": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/zk16k123-svg/quant-b2b-intel-hub",
+        "quant-b2b-intel-mcp"
+      ],
+      "env": {
+        "USDC_PAYMENT_TX": "0xYOUR_BASE_USDC_TX_HASH_OR_SOLANA_SIGNATURE"
+      }
+    }
+  }
+}
+```
+
+---
+
+## Alternative: Apify Cloud MCP Setup (Claude Desktop / Cursor / Windsurf / VS Code / Cline)
 
 Grab your free Apify API token (`$5/month` free Apify Store credit automatically included on every free account!) at **[console.apify.com/settings/integrations](https://console.apify.com/settings/integrations)** to unlock full real-time dataset runs across all 3,400+ prediction contracts, 650+ perpetuals, SEC EDGAR Form 4 + XBRL filings, and live Shopify store leads.
 
@@ -110,12 +146,14 @@ python mcp_server.py
 }
 ```
 
-### Exposed MCP Tools
+### Exposed MCP Tools (7 Tools)
 
-- `scan_prediction_market_arbitrage(mode, search_query, max_results, include_orderbook_depth)`
-- `scan_crypto_funding_carry(min_net_apr_pct, min_oi_usd, notional_usd, symbol_filter, max_results)`
-- `enrich_shopify_b2b_leads(niche_keyword, domains, required_tech, max_leads)`
-- `scan_sec_edgar_filings_and_insiders(tickers, form_types, include_financials, include_insider_signals, max_filings_per_company)`
+- `verify_usdc_payment_pass(payment_tx)` — Verify a Base (`0x...`) or Solana USDC tx on-chain and cache the local pass until expiry
+- `get_usdc_unlock_instructions()` — Return Base & Solana USDC payment addresses, contracts, pass tiers, and active pass status
+- `scan_prediction_market_arbitrage(mode, search_query, max_results, include_orderbook_depth, payment_tx)`
+- `scan_crypto_funding_carry(min_net_apr_pct, min_oi_usd, notional_usd, symbol_filter, max_results, payment_tx)`
+- `enrich_shopify_b2b_leads(niche_keyword, domains, required_tech, max_leads, payment_tx)`
+- `scan_sec_edgar_filings_and_insiders(tickers, form_types, include_financials, include_insider_signals, max_filings_per_company, payment_tx)`
 - `get_live_terminal_summary()`
 
 ---

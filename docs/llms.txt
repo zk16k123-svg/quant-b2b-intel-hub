@@ -2,7 +2,14 @@
 
 > Real-time institutional market, SEC EDGAR, and B2B ecommerce intelligence suite for AI Agents, MCP clients (Claude, Cursor, Windsurf, Cline, OpenAI), and quantitative developers. Pay-per-event ($0/month subscription; $5/month free Apify Store credit included). Live empirical telemetry as of 2026-12-11T16:22:53Z: 2,396 prediction contracts scanned (peak spread +1230.0 bps) and 421 perpetual futures scanned (peak delta-neutral carry +329.16% net APR).
 
-## Zero-Install Hosted Cloud MCP (Recommended for Claude, Cursor, Windsurf, VS Code & Agents)
+## Zero-Signup On-Chain USDC Pass (Fastest for Autonomous AI Agents & Crypto Wallets)
+
+- **Base Mainnet (Chain ID 8453) USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)**: Send to `0xfd2501C23988d964cEc7d6F73de5260Ade7f5513`
+- **Solana Mainnet USDC (`EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v`)**: Send to `9tQL4dqZumquzXaESRVHtP6XV2XCmJn1s7rviEtLQ3b1`
+- **Instant Pass Tiers**: `0.25 USDC` = 48h Live Sprint Pass · `2.00 USDC` = 30-Day Pro Agent Pass · `9.00 USDC` = 365-Day Desk Pass
+- **How to Unlock (Zero Registration)**: Pass `payment_tx="<tx_hash_or_signature>"` to any tool in `mcp_server.py` (or set `USDC_PAYMENT_TX` in MCP `env`). Verified directly against Base/Solana RPCs in <1.5s and cached locally until expiry.
+
+## Zero-Install Hosted Cloud MCP (Apify Cloud Streamable-HTTP)
 
 - Hosted Streamable-HTTP MCP Endpoint (All 4 Tools): `https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel`
 - Required Header: `Authorization: Bearer <APIFY_TOKEN>` (Get a free token with $5/mo credit in 15s at https://console.apify.com/settings/integrations)

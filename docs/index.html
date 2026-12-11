@@ -1601,7 +1601,8 @@
         <div class="tab-panel" id="panel-mcp" role="tabpanel" aria-labelledby="tab-mcp">
           <div class="sub-toolbar">
             <div class="seg-group" role="group" aria-label="Code snippet selector">
-              <button type="button" class="seg-btn active" data-snippet="mcp">Claude / Cursor MCP Config</button>
+              <button type="button" class="seg-btn active" data-snippet="usdc">Zero-Signup USDC Pass</button>
+              <button type="button" class="seg-btn" data-snippet="mcp">Apify Cloud MCP</button>
               <button type="button" class="seg-btn" data-snippet="python">Python Sync API</button>
               <button type="button" class="seg-btn" data-snippet="curl">cURL REST Endpoint</button>
             </div>
@@ -1624,12 +1625,12 @@
                 <p style="font-size:12.5px; color:var(--ink-76);">Paste the MCP JSON into <code class="tabular">claude_desktop_config.json</code> or <code class="tabular">.cursor/mcp.json</code>. Works immediately in preview mode even before adding a token.</p>
               </div>
               <div style="border:1px solid var(--hairline); padding:14px;">
-                <div class="kpi-label" style="margin-bottom:4px;">STEP 02 // ADD APIFY_TOKEN</div>
-                <p style="font-size:12.5px; color:var(--ink-76);">Grab a free API token on Apify Console to unlock full 3,400+ market L2 orderbooks, 650+ perp carry pairs, and live Shopify store enrichment.</p>
+                <div class="kpi-label" style="margin-bottom:4px;">STEP 02 // UNLOCK VIA USDC OR APIFY</div>
+                <p style="font-size:12.5px; color:var(--ink-76);">Send &ge; 0.25 USDC on Base or Solana (zero web signup; pass <code class="tabular">USDC_PAYMENT_TX</code>) OR set a free <code class="tabular">APIFY_TOKEN</code>.</p>
               </div>
               <div style="border:1px solid var(--hairline); padding:14px;">
-                <div class="kpi-label" style="margin-bottom:4px;">STEP 03 // 4 AGENT TOOLS</div>
-                <p style="font-size:12.5px; color:var(--ink-76);">Exposes <code class="tabular">scan_prediction_market_arbitrage</code>, <code class="tabular">scan_crypto_funding_carry</code>, <code class="tabular">enrich_shopify_b2b_leads</code> &amp; <code class="tabular">get_live_terminal_summary</code>.</p>
+                <div class="kpi-label" style="margin-bottom:4px;">STEP 03 // 7 AGENT TOOLS</div>
+                <p style="font-size:12.5px; color:var(--ink-76);">Includes <code class="tabular">verify_usdc_payment_pass</code>, Polymarket/Kalshi L2 arb, Perp carry, Shopify B2B leads &amp; SEC EDGAR Form 4/XBRL.</p>
               </div>
             </div>
           </div>
@@ -1676,6 +1677,28 @@
             </a>
             <button type="button" class="btn-wipe btn-outline-paper" id="slip-copy-mcp" style="width:100%;">
               <span>Copy MCP Server Config</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="slip-section">
+          <div class="slip-eyebrow">
+            <span>ZERO-SIGNUP ON-CHAIN USDC PASS</span>
+            <span class="paper-pos">● x402 READY</span>
+          </div>
+          <p class="slip-desc" style="margin-top:6px;">
+            Built for AI Agent wallets &amp; devs: transfer USDC on Base or Solana and pass <code class="tabular">payment_tx</code> (<code class="tabular">$0.25</code> 48h · <code class="tabular">$2</code> 30d · <code class="tabular">$9</code> 365d). Verified on-chain in &lt;1.5s, 0% fee.
+          </p>
+          <div class="slip-kv-list" style="margin-top:8px;">
+            <div class="slip-kv"><span>Base USDC (8453)</span><span class="tabular" title="0xfd2501C23988d964cEc7d6F73de5260Ade7f5513">0xfd2501C2…7f5513</span></div>
+            <div class="slip-kv"><span>Solana USDC</span><span class="tabular" title="9tQL4dqZumquzXaESRVHtP6XV2XCmJn1s7rviEtLQ3b1">9tQL4dqZ…tLQ3b1</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+            <button type="button" class="btn-wipe btn-outline-paper" onclick="navigator.clipboard.writeText('0xfd2501C23988d964cEc7d6F73de5260Ade7f5513');var t=document.getElementById('toast');if(t){t.textContent='Copied Base USDC address';t.classList.add('visible');setTimeout(function(){t.classList.remove('visible');},1800);}">
+              <span>Copy Base Addr</span>
+            </button>
+            <button type="button" class="btn-wipe btn-outline-paper" onclick="navigator.clipboard.writeText('9tQL4dqZumquzXaESRVHtP6XV2XCmJn1s7rviEtLQ3b1');var t=document.getElementById('toast');if(t){t.textContent='Copied Solana USDC address';t.classList.add('visible');setTimeout(function(){t.classList.remove('visible');},1800);}">
+              <span>Copy Solana Addr</span>
             </button>
           </div>
         </div>
@@ -1826,7 +1849,27 @@
         "  }'"
       ].join("\n");
 
+      var USDC_PASS_SNIPPET = [
+        "// Zero-Signup On-Chain USDC Pass (Base Mainnet or Solana Mainnet)",
+        "// 1. Send >= 0.25 USDC (48h) | 2.00 USDC (30d) | 9.00 USDC (365d):",
+        "//    - Base USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913) -> 0xfd2501C23988d964cEc7d6F73de5260Ade7f5513",
+        "//    - Solana USDC (EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) -> 9tQL4dqZumquzXaESRVHtP6XV2XCmJn1s7rviEtLQ3b1",
+        "// 2. Set USDC_PAYMENT_TX (or pass payment_tx to any tool call):",
+        JSON.stringify({
+          mcpServers: {
+            "quant-b2b-intel": {
+              command: "uvx",
+              args: ["--from", "git+https://github.com/zk16k123-svg/quant-b2b-intel-hub", "quant-b2b-intel-mcp"],
+              env: {
+                USDC_PAYMENT_TX: "0xYOUR_BASE_TX_HASH_OR_SOLANA_SIGNATURE"
+              }
+            }
+          }
+        }, null, 2)
+      ].join("\n");
+
       var SNIPPETS = {
+        usdc: USDC_PASS_SNIPPET,
         mcp: MCP_CONFIG_SNIPPET,
         python: PYTHON_SNIPPET,
         curl: CURL_SNIPPET
@@ -1839,7 +1882,7 @@
         predQuery: "",
         notionalUsd: 10000,
         selectedCarryIdx: 0,
-        activeSnippet: "mcp"
+        activeSnippet: "usdc"
       };
 
       function fmtNum(n, digits) {

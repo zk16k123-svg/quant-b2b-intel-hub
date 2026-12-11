@@ -225,7 +225,10 @@
             <div class="paper-kv"><span>Actor Slug</span><span>conscious_chuckwalla/prediction-market-arb-intel</span></div>
             <div class="paper-kv"><span>MCP Registry ID</span><span>io.github.zk16k123-svg/prediction-market-arbitrage</span></div>
             <div class="paper-kv"><span>Measured Latency</span><span>3.4s – 6.8s synchronous execution</span></div>
-            <div class="paper-kv"><span>Billing Model</span><span>Pay-Per-Event (No Monthly Fee)</span></div>
+            <div class="paper-kv"><span>Zero-Signup USDC Pass</span><span>$0.25 (48h) · $2 (30d) · $9 (365d)</span></div>
+            <div class="paper-kv"><span>Base Mainnet USDC</span><span>0xfd2501C2…7f5513</span></div>
+            <div class="paper-kv"><span>Solana Mainnet USDC</span><span>9tQL4dqZ…tLQ3b1</span></div>
+            <div class="paper-kv"><span>Apify Cloud Billing</span><span>Pay-Per-Event ($5/mo Free Credit)</span></div>
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:9px;">
@@ -265,7 +268,28 @@
       <h2>Connect Claude, Cursor, Windsurf, ChatGPT Actions or Python in One Step</h2>
       <div class="two-col">
         <div>
-          <div class="kpi-label">OPTION A (RECOMMENDED) — HOSTED STREAMABLE-HTTP MCP (ZERO LOCAL INSTALL)</div>
+          <div class="kpi-label">OPTION A — ZERO-SIGNUP ON-CHAIN USDC MCP PASS (BASE / SOLANA · NO ACCOUNT NEEDED)</div>
+          <pre class="code-box"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;quant-b2b-intel&quot;: {
+      &quot;command&quot;: &quot;uvx&quot;,
+      &quot;args&quot;: [
+        &quot;--from&quot;,
+        &quot;git+https://github.com/zk16k123-svg/quant-b2b-intel-hub&quot;,
+        &quot;quant-b2b-intel-mcp&quot;
+      ],
+      &quot;env&quot;: {
+        &quot;USDC_PAYMENT_TX&quot;: &quot;0xBASE_TX_HASH_OR_SOLANA_SIGNATURE&quot;
+      }
+    }
+  }
+}
+// Base USDC (8453): 0xfd2501C23988d964cEc7d6F73de5260Ade7f5513
+// Solana USDC:      9tQL4dqZumquzXaESRVHtP6XV2XCmJn1s7rviEtLQ3b1
+// Tiers: 0.25 USDC (48h) | 2.00 USDC (30d) | 9.00 USDC (365d)</code></pre>
+        </div>
+        <div>
+          <div class="kpi-label">OPTION B — HOSTED STREAMABLE-HTTP MCP OR SYNCHRONOUS REST API (APIFY CLOUD)</div>
           <pre class="code-box"><code>{
   &quot;mcpServers&quot;: {
     &quot;prediction-cloud&quot;: {
@@ -276,11 +300,9 @@
       }
     }
   }
-}</code></pre>
-        </div>
-        <div>
-          <div class="kpi-label">OPTION B — SYNCHRONOUS REST API (PYTHON / CURL / CLAY / N8N)</div>
-          <pre class="code-box"><code>curl -X POST &quot;https://api.apify.com/v2/acts/conscious_chuckwalla~prediction-market-arb-intel/run-sync-get-dataset-items?token=$APIFY_TOKEN&amp;clean=true&quot; \
+}
+
+curl -X POST &quot;https://api.apify.com/v2/acts/conscious_chuckwalla~prediction-market-arb-intel/run-sync-get-dataset-items?token=$APIFY_TOKEN&amp;clean=true&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{
   &quot;mode&quot;: &quot;all&quot;,

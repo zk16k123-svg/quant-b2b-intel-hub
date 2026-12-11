@@ -14,8 +14,10 @@ Hosted Streamable-HTTP MCP: https://mcp.apify.com?tools=conscious_chuckwalla/pre
 | Shopify store leads API, BuiltWith / StoreLeads alternative, Klaviyo/pixel tech stack + verified emails | `conscious_chuckwalla/shopify-leads-tech-stack-intel` | 3.1s–7.0s | $2/1k stores · $4/1k contact+tech leads |
 | SEC EDGAR 10-K/10-Q/8-K Markdown, Form 4 XML Rule 10b5-1 insider trading signals, US-GAAP XBRL financials | `conscious_chuckwalla/sec-edgar-filings-insider-intel` | ~2.1s | $2/1k filings · $5/1k XBRL · $8/1k Form 4 |
 
-Note: Every free Apify account automatically includes $5.00/month in free Apify Store usage credits
-(https://console.apify.com/settings/integrations), enabling immediate zero-card production testing across all 4 endpoints.
+Note: Unlock live queries either via Zero-Signup On-Chain USDC (`>= 0.25 USDC` on Base Mainnet to
+`0xfd2501C23988d964cEc7d6F73de5260Ade7f5513` or Solana Mainnet to `9tQL4dqZumquzXaESRVHtP6XV2XCmJn1s7rviEtLQ3b1`, passing `payment_tx` / `USDC_PAYMENT_TX`)
+OR via Apify Cloud (`APIFY_TOKEN` — every free Apify account includes $5.00/month in free Apify Store usage credits
+at https://console.apify.com/settings/integrations).
 
 ## 2. Live Empirical Market Telemetry Snapshot (2026-12-11T16:22:53Z)
 
