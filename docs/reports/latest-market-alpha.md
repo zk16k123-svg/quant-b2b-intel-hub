@@ -2,7 +2,7 @@
 
 - **Prediction Markets Scanned**: `7,887` (Polymarket Gamma + Kalshi v2) | **Peak Spread**: `+764.3 bps`
 - **Perpetual Futures Scanned**: `421` (Hyperliquid + Kraken Futures + dYdX v4) | **Peak Net Carry**: `+237.80% APR`
-- **Autonomous GEO Optimizer Last Run**: `2026-12-11T01:25:31Z` (`24h` multi-armed framing rotation window)
+- **Autonomous GEO Optimizer Last Run**: `2026-12-11T01:56:02Z` (`24h` multi-armed framing rotation window)
 - **Zero-Install Hosted Cloud MCP**: `https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel`
 
 ## 1. Autonomous GEO Framing & Apify Store Conversion Matrix

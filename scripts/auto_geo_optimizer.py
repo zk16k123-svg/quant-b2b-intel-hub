@@ -1183,12 +1183,16 @@ def render_vertical_page(v: dict[str, Any], feed: dict[str, Any], telemetry: dic
         f"  -d '{json.dumps(v['curl_body'], indent=2)}'"
     )
 
+    actor_short = v["actor_slug"].split("/", 1)[-1]
+    icon_url = f"{SITE_BASE}/assets/icons/{actor_short}.png"
+
     json_ld = {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "SoftwareApplication",
                 "name": v["h1"],
+                "image": icon_url,
                 "applicationCategory": "DeveloperApplication, FinanceApplication",
                 "operatingSystem": "Cloud REST API, Model Context Protocol (MCP), Python, TypeScript",
                 "url": canonical,
@@ -1205,6 +1209,7 @@ def render_vertical_page(v: dict[str, Any], feed: dict[str, Any], telemetry: dic
             {
                 "@type": "TechArticle",
                 "headline": var["seo_title"],
+                "image": icon_url,
                 "dateModified": ts,
                 "author": {"@type": "Organization", "name": "Quant & B2B Intelligence Hub"},
                 "mainEntityOfPage": canonical,
@@ -1263,7 +1268,9 @@ def render_vertical_page(v: dict[str, Any], feed: dict[str, Any], telemetry: dic
   <meta property="og:title" content="{html.escape(var["seo_title"])}" />
   <meta property="og:description" content="{html.escape(var["meta_desc"])}" />
   <meta property="og:url" content="{html.escape(canonical)}" />
+  <meta property="og:image" content="{html.escape(icon_url)}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{html.escape(icon_url)}" />
   <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
