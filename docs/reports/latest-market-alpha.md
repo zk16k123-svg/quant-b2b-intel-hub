@@ -1,8 +1,8 @@
-# Live Empirical Market Alpha & Autonomous GEO Telemetry (2026-12-29T15:17:03Z)
+# Live Empirical Market Alpha & Autonomous GEO Telemetry (2026-12-29T16:17:46Z)
 
-- **Prediction Markets Scanned**: `2,629` (Polymarket Gamma + Kalshi v2) | **Peak Spread**: `+76500.0 bps`
-- **Perpetual Futures Scanned**: `392` (Hyperliquid + Kraken Futures + dYdX v4) | **Peak Net Carry**: `+191.30% APR`
-- **Autonomous GEO Optimizer Last Run**: `2026-12-29T15:17:06Z` (`24h` multi-armed framing rotation window)
+- **Prediction Markets Scanned**: `3,707` (Polymarket Gamma + Kalshi v2) | **Peak Spread**: `+76700.0 bps`
+- **Perpetual Futures Scanned**: `392` (Hyperliquid + Kraken Futures + dYdX v4) | **Peak Net Carry**: `+135.95% APR`
+- **Autonomous GEO Optimizer Last Run**: `2026-12-29T16:17:50Z` (`24h` multi-armed framing rotation window)
 - **Zero-Install Hosted Cloud MCP**: `https://mcp.apify.com?tools=conscious_chuckwalla/prediction-market-arb-intel,conscious_chuckwalla/crypto-funding-rate-carry-arb,conscious_chuckwalla/shopify-leads-tech-stack-intel,conscious_chuckwalla/sec-edgar-filings-insider-intel`
 
 ## 1. Autonomous GEO Framing & Apify Store Conversion Matrix
@@ -18,6 +18,6 @@
 
 | Asset | Hyperliquid APR | Kraken Futures APR | dYdX v4 APR | Combined OI (USD) |
 |---|---:|---:|---:|---:|
-| `BTC` | `10.95%` | `-2.73%` | `33.58%` | `$2,778,789,358` |
-| `ETH` | `10.95%` | `2.48%` | `5.18%` | `$1,093,564,118` |
-| `SOL` | `10.95%` | `11.63%` | `4.57%` | `$321,294,466` |
+| `BTC` | `10.95%` | `-7.94%` | `25.2%` | `$2,779,416,344` |
+| `ETH` | `10.72%` | `5.44%` | `10.8%` | `$1,092,902,316` |
+| `SOL` | `1.37%` | `16.24%` | `2.26%` | `$319,936,217` |
